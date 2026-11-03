@@ -81,18 +81,4 @@ export const CONTENT_CATEGORIES: ContentCategory[] = [
     description: "Instituições de ensino teológico e superior",
     color: "bg-indigo-500",
   },
-  {
-    id: "livros",
-    name: "Livros",
-    slug: "livros",
-    description: "Livros recomendados para crescimento espiritual e intelectual",
-    color: "bg-emerald-500",
-  },
-  {
-    id: "podcasts",
-    name: "Podcasts",
-    slug: "podcasts",
-    description: "Podcasts evangélicos para edificação e aprendizado",
-    color: "bg-pink-500",
-  },
 ];

@@ -58,7 +58,7 @@ export default function RecomendacoesPage() {
             Envie suas Recomendações
           </h1>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Compartilhe conosco livros, podcasts, organizações ou recursos que você considera valiosos 
+            Compartilhe conosco organizações, correções ou recursos que você considera valiosos 
             para a comunidade evangélica
           </p>
         </div>

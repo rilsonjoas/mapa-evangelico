@@ -98,12 +98,9 @@ export default function CategorySection({
                   if (nome.startsWith("denomina")) return "Ver todas as denominações →";
                   if (nome.startsWith("organiza")) return "Ver todas as organizações →";
                   if (nome.startsWith("projeto")) return "Ver todos os projetos →";
-                  if (nome.startsWith("podcast")) return "Ver todos os podcasts →";
                   if (nome.startsWith("revista")) return "Ver todas as revistas →";
                   if (nome.startsWith("seminário") || nome.startsWith("seminarios") || nome.startsWith("seminários")) return "Ver todos os seminários e faculdades →";
-                  if (nome.startsWith("livro")) return "Ver todos os livros →";
                   if (nome.startsWith("confiss")) return "Ver todas as confissões de fé →";
-                  if (nome.startsWith("recomend")) return "Ver todas as recomendações →";
                   return `Ver todos(as) ${category.name.toLowerCase()} →`;
                 })()}
               </Link>

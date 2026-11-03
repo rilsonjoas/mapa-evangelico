@@ -16,8 +16,6 @@ export default function BrazilMap() {
     backgroundColor: "#f4f5f6",
     numberFormat: "%",
     colorAxis: { colors: ["#7fdbf3", "#023947"] },
-    width: "100%",
-    height: "100%",
     keepAspectRatio: true,
   };
 
