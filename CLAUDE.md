@@ -14,6 +14,8 @@ Package manager is **pnpm** (`pnpm-lock.yaml`; run `corepack enable` once). Don'
 - **Build**: `pnpm build` (uses Turbopack; also runs lint + type check, so lint errors fail the build)
 - **Production server**: `pnpm start`
 - **Lint**: `pnpm lint` (ESLint with Next.js TypeScript rules)
+- **Tests / types / catalog**: `pnpm test`, `pnpm typecheck`, `pnpm catalogo:validar` (all run in `.github/workflows/ci.yml`)
+- **Verification build without breaking a running `pnpm dev`**: `NEXT_DIST_DIR=.next-verify pnpm build`, then `git checkout -- tsconfig.json`
 - **Dependency audit**: `pnpm audit` (`pnpm.overrides` in package.json pins patched transitive deps, e.g. Next's bundled postcss)
 
 Source files use CRLF line endings.
@@ -39,19 +41,19 @@ Source files use CRLF line endings.
 
 ### Data Management
 - `src/data/content-types.ts` - Type definitions and category configuration
-- `src/data/organizations.ts` - Organization data
+- `catalogo/organizacoes/*.json` - the catalog (source of truth). One file per entity, file name = id. Schema in `src/lib/catalogo/schema.ts` (Zod): `candidata` (needs `pendencia`, not shown) or `publicada` (needs valid CNPJ, https site, `vinculo` with own-entity source, `fontes`, `verificadoEm`). Validate with `pnpm catalogo:validar`; tests in `src/lib/catalogo/catalogo.test.ts`.
+- `src/data/organizations.ts` - server-only bridge (`import "server-only"`, reads disk): maps published entries to `Organization`. Client components must receive data via props.
+- Verify CNPJs against the Receita (BrasilAPI `https://brasilapi.com.br/api/cnpj/v1/<digits>`) and check that the razão social matches. A CNPJ printed on an entity site can belong to someone else (donation instructions).
 - `src/data/statistics.ts` - Statistical data for charts
 
 ### Content Categories
-The application organizes content into 8 categories (defined in `CONTENT_CATEGORIES`):
-1. Denominações (Denominations)
-2. Projetos Sociais (Social Projects)  
-3. Confissões de Fé (Faith Confessions)
-4. Organizações Paraeclesiásticas (Para-ecclesiastical Organizations)
-5. Revistas Acadêmicas (Academic Journals)
-6. Seminários e Faculdades (Seminaries and Colleges)
-7. Livros (Books)
-8. Podcasts
+The application organizes content into 6 categories (`CONTENT_CATEGORIES`). Catalog `tipo` maps to them in `CATEGORIA_POR_TIPO` (`src/data/organizations.ts`). Books and podcasts were dropped (scope decision of 2026-11-03); scope is Brazil only.
+1. Denominações (`denominacao`)
+2. Projetos Sociais (`social`)
+3. Confissões de Fé (separate collection `catalogo/confissoes/`, not yet shown)
+4. Organizações Paraeclesiásticas (`paraeclesiastica`)
+5. Revistas Acadêmicas (`publicacao`)
+6. Seminários e Faculdades (`educacao`)
 
 ### Configuration
 - **shadcn/ui**: Configured in `components.json` with New York style

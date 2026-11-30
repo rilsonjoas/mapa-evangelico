@@ -105,12 +105,12 @@ export default function Home() {
             <div className="ornament-divider mt-6 text-sm" aria-hidden="true">✦</div>
           </div>
 
-          <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <ul className="grid grid-cols-2 gap-4 lg:grid-cols-3">
             {shelves.map(({ category, items }) => (
               <li key={category.id}>
                 <Link
                   href={`/${category.slug}`}
-                  className="card-lift group relative flex aspect-[5/4] flex-col justify-between overflow-hidden rounded-lg py-5 pl-7 pr-4 text-luz-estelar sm:py-6 sm:pl-9 sm:pr-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:aspect-[4/3]"
+                  className="card-lift group relative flex aspect-[5/4] flex-col justify-between overflow-hidden rounded-lg py-5 pl-7 pr-4 text-luz-estelar sm:py-6 sm:pl-9 sm:pr-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:aspect-[16/9]"
                 >
                   <span className="book-cover" style={{ "--tone": category.tone } as React.CSSProperties} aria-hidden="true" />
                   <CategoryIcon categoryId={category.id} className="relative h-6 w-6 text-luz-estelar/90" />

@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Calendar, ExternalLink, Mail, MapPin } from "lucide-react";
+import { ArrowLeft, BadgeCheck, Calendar, ExternalLink, Mail, MapPin } from "lucide-react";
 import OrganizationImage from "@/components/content/OrganizationImage";
 import CategoryIcon from "@/components/content/CategoryIcon";
 import { OrganizationCard } from "@/components/content/CategorySection";
@@ -9,6 +9,40 @@ import { getCategory } from "@/data/content-types";
 import { getOrganization, getOrganizationsByCategory, organizations } from "@/data/organizations";
 
 type Params = { categoria: string; id: string };
+
+const TRADICAO_LABEL: Record<string, string> = {
+  historica: "Protestante histórica",
+  batista: "Batista",
+  pentecostal: "Pentecostal",
+  neopentecostal: "Neopentecostal",
+  luterana: "Luterana",
+  reformada: "Reformada (presbiteriana)",
+  metodista: "Metodista",
+  anglicana: "Anglicana",
+  interdenominacional: "Interdenominacional",
+  outra: "Outra",
+};
+
+const AREA_LABEL: Record<string, string> = {
+  "assistencia-social": "Assistência social",
+  saude: "Saúde",
+  educacao: "Educação",
+  recuperacao: "Recuperação",
+  missoes: "Missões e evangelização",
+  "midia-e-publicacao": "Mídia e publicação",
+  "pesquisa-e-academia": "Pesquisa e academia",
+  "articulacao-e-unidade": "Articulação e unidade",
+  "direito-e-sociedade": "Direito e sociedade",
+  outras: "Outras",
+};
+
+const formatCnpj = (digits: string) =>
+  digits.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, "$1.$2.$3/$4-$5");
+
+const formatDate = (iso: string) => {
+  const [year, month, day] = iso.split("-");
+  return `${day}/${month}/${year}`;
+};
 
 export const dynamicParams = false;
 
@@ -43,6 +77,7 @@ export default async function OrganizationPage({ params }: { params: Promise<Par
     .slice(0, 3);
 
   const correctionSubject = encodeURIComponent(`Correção: ${organization.name}`);
+  const catalog = organization.catalog;
 
   return (
     <>
@@ -93,7 +128,7 @@ export default async function OrganizationPage({ params }: { params: Promise<Par
                   {organization.foundedYear && (
                     <span className="flex items-center gap-2">
                       <Calendar className="h-4 w-4 text-ornament" aria-hidden="true" />
-                      {category.id === "livros" ? "Publicado em" : "Desde"}{" "}
+                      Desde{" "}
                       <span className="font-serif text-base [font-variant-numeric:oldstyle-nums]">
                         {organization.foundedYear}
                       </span>
@@ -143,6 +178,66 @@ export default async function OrganizationPage({ params }: { params: Promise<Par
       <article className="container mx-auto max-w-3xl px-4 py-14 sm:py-20">
         <h2 className="eyebrow mb-6">Sobre</h2>
         <p className="capitular reading-text text-foreground/90">{organization.description}</p>
+
+        {catalog && (
+          <>
+            <div className="ornament-divider my-14 text-sm" aria-hidden="true">✦</div>
+
+            <section aria-labelledby="ficha">
+              <h2 id="ficha" className="eyebrow mb-6">Ficha</h2>
+              <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+                <div>
+                  <dt className="text-xs uppercase tracking-wider text-muted-foreground">CNPJ</dt>
+                  <dd className="mt-1 font-serif text-lg [font-variant-numeric:oldstyle-nums]">{formatCnpj(catalog.cnpj)}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs uppercase tracking-wider text-muted-foreground">Tradição</dt>
+                  <dd className="mt-1 font-serif text-lg">{TRADICAO_LABEL[catalog.tradicao] ?? catalog.tradicao}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs uppercase tracking-wider text-muted-foreground">Área de atuação</dt>
+                  <dd className="mt-1 font-serif text-lg">
+                    {catalog.areas.map((area) => AREA_LABEL[area] ?? area).join(", ")}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs uppercase tracking-wider text-muted-foreground">UF</dt>
+                  <dd className="mt-1 font-serif text-lg">{catalog.ufs.join(", ")}</dd>
+                </div>
+                <div className="sm:col-span-2">
+                  <dt className="text-xs uppercase tracking-wider text-muted-foreground">Vínculo evangélico declarado</dt>
+                  <dd className="mt-1 font-serif text-lg leading-relaxed">
+                    {catalog.vinculo.descricao}{" "}
+                    <a href={catalog.vinculo.fonte.url} target="_blank" rel="noopener noreferrer" className="link-classic text-base">
+                      (fonte)
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+            </section>
+
+            <section aria-labelledby="fontes" className="mt-12">
+              <h2 id="fontes" className="eyebrow mb-4">Fontes</h2>
+              <ol className="space-y-2 text-sm text-muted-foreground">
+                {catalog.fontes.map((fonte) => (
+                  <li key={fonte.url + fonte.titulo} className="flex gap-2">
+                    <span className="text-ornament" aria-hidden="true">✦</span>
+                    <span>
+                      <a href={fonte.url} target="_blank" rel="noopener noreferrer" className="link-classic">
+                        {fonte.titulo}
+                      </a>{" "}
+                      <span className="whitespace-nowrap">· acessado em {formatDate(fonte.acessadoEm)}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs text-muted-foreground">
+                <BadgeCheck className="h-4 w-4 text-ornament" aria-hidden="true" />
+                Verificado em {formatDate(catalog.verificadoEm)}
+              </p>
+            </section>
+          </>
+        )}
 
         <div className="ornament-divider my-14 text-sm" aria-hidden="true">✦</div>
 

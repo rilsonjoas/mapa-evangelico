@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { MessageSquare, Send } from "lucide-react";
 import PageHero from "@/components/content/PageHero";
+import Link from "next/link";
 import { useState } from "react";
 
 export default function RecomendacoesPage() {
@@ -29,7 +30,7 @@ export default function RecomendacoesPage() {
       Email: ${formData.email}
       Categoria: ${formData.categoria}
       Título/Nome: ${formData.titulo}
-      Autor/Criador: ${formData.autor}
+      Site ou cidade/UF: ${formData.autor}
       Descrição: ${formData.descricao}
       Motivo da recomendação: ${formData.motivo}
     `;
@@ -108,13 +109,12 @@ export default function RecomendacoesPage() {
                       <SelectValue placeholder="Selecione uma categoria" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="livro">Livro</SelectItem>
-                      <SelectItem value="podcast">Podcast</SelectItem>
                       <SelectItem value="denominacao">Denominação</SelectItem>
                       <SelectItem value="projeto-social">Projeto Social</SelectItem>
                       <SelectItem value="organizacao">Organização</SelectItem>
                       <SelectItem value="seminario">Seminário/Faculdade</SelectItem>
                       <SelectItem value="revista">Revista Acadêmica</SelectItem>
+                      <SelectItem value="correcao">Correção de uma ficha existente</SelectItem>
                       <SelectItem value="outro">Outro</SelectItem>
                     </SelectContent>
                   </Select>
@@ -131,21 +131,21 @@ export default function RecomendacoesPage() {
                       required
                       value={formData.titulo}
                       onChange={(e) => handleChange("titulo", e.target.value)}
-                      placeholder="Nome do livro, podcast, organização..."
+                      placeholder="Nome da organização ou instituição..."
                       className="w-full"
                     />
                   </div>
                   
                   <div>
                     <label htmlFor="autor" className="block text-sm font-medium text-foreground mb-2">
-                      Autor/Criador
+                      Site oficial ou cidade/UF
                     </label>
                     <Input
                       id="autor"
                       type="text"
                       value={formData.autor}
                       onChange={(e) => handleChange("autor", e.target.value)}
-                      placeholder="Nome do autor, pastor, organização..."
+                      placeholder="https://... ou Recife/PE"
                       className="w-full"
                     />
                   </div>
@@ -198,27 +198,27 @@ export default function RecomendacoesPage() {
               <CardContent className="p-6">
                 <h3 className="font-semibold text-foreground mb-3">O que aceitamos?</h3>
                 <ul className="text-sm text-muted-foreground space-y-2">
-                  <li>• Livros de teologia, apologética e vida cristã</li>
-                  <li>• Podcasts evangélicos de qualidade</li>
-                  <li>• Denominações e organizações sérias</li>
-                  <li>• Projetos sociais com base cristã</li>
-                  <li>• Instituições de ensino teológico</li>
-                  <li>• Revistas acadêmicas cristãs</li>
+                  <li>• Denominações, organizações paraeclesiásticas e projetos sociais</li>
+                  <li>• Seminários, faculdades e publicações</li>
+                  <li>• Entidades brasileiras, com CNPJ próprio</li>
+                  <li>• Correções em fichas já publicadas</li>
+                  <li>• Igrejas locais não entram como ficha própria</li>
                 </ul>
               </CardContent>
             </Card>
 
             <Card className="border border-border shadow-none">
               <CardContent className="p-6">
-                <h3 className="font-semibold text-foreground mb-3">Como avaliamos?</h3>
+                <h3 className="font-semibold text-foreground mb-3">Como verificamos?</h3>
                 <ul className="text-sm text-muted-foreground space-y-2">
-                  <li>• Conformidade com princípios bíblicos</li>
-                  <li>• Qualidade e relevância do conteúdo</li>
-                  <li>• Impacto positivo na comunidade</li>
-                  <li>• Ortodoxia doutrinária</li>
-                  <li>• Reputação e credibilidade</li>
-                  <li>• Alinhamento com nossa missão</li>
+                  <li>• CNPJ ativo na Receita Federal</li>
+                  <li>• Vínculo evangélico declarado pela própria entidade (site, estatuto ou documento)</li>
+                  <li>• Fontes registradas na ficha, com data de verificação</li>
+                  <li>• Sem ranking nem avaliação editorial: o Mapa é um diretório neutro</li>
                 </ul>
+                <Link href="/criterios" className="link-classic mt-4 inline-block text-sm">
+                  Ler os critérios completos
+                </Link>
               </CardContent>
             </Card>
           </div>

@@ -3,7 +3,6 @@ import {
   Church,
   GraduationCap,
   HandHeart,
-  Headphones,
   Landmark,
   LucideProps,
   Newspaper,
@@ -17,8 +16,6 @@ const ICONS: Record<string, React.ComponentType<LucideProps>> = {
   "organizacoes-paraeclesiasticas": Landmark,
   "revistas-academicas": Newspaper,
   "seminarios-faculdades": GraduationCap,
-  livros: BookOpen,
-  podcasts: Headphones,
 };
 
 export default function CategoryIcon({ categoryId, ...props }: { categoryId: string } & LucideProps) {

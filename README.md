@@ -55,6 +55,9 @@ pnpm dev                 # desenvolvimento em http://localhost:3000
 pnpm lint                # ESLint
 pnpm build && pnpm start # build e servidor de produção, para testar como no ar
 pnpm audit               # checar vulnerabilidades nas dependências
+pnpm test                # testes (Vitest)
+pnpm typecheck           # checagem de tipos
+pnpm catalogo:validar    # valida o catálogo (o CI roda tudo isso a cada push)
 ```
 
 ### Variáveis de ambiente (opcionais)
@@ -72,7 +75,8 @@ Crie um `.env.local` na raiz se precisar:
   - `[categoria]/` - página de cada categoria (gerada a partir de `CONTENT_CATEGORIES`)
   - `[categoria]/[id]/` - página individual de cada item
 - `src/components/` - componentes visuais
-- `src/data/` - dados das entidades e categorias (para incluir um item, basta adicioná-lo em `organizations.ts`)
+- `catalogo/organizacoes/` - uma ficha JSON por organização, validada por Zod (`src/lib/catalogo/schema.ts`). Só fichas `publicada` aparecem no site, e publicar exige CNPJ ativo, vínculo evangélico declarado pela própria entidade, fontes e `verificadoEm` (ver `/criterios`)
+- `src/data/` - categorias, estatísticas e a ponte entre o catálogo e as páginas
 - `src/lib/` - utilitários (busca, consentimento, configuração do site)
 - `public/` - imagens, ícones, favicon, logomarca
 

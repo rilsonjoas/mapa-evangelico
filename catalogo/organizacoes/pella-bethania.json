@@ -1,0 +1,39 @@
+{
+  "id": "pella-bethania",
+  "nome": "Associação Beneficente Pella Bethânia",
+  "tipo": "social",
+  "status": "publicada",
+  "descricao": "Organização da sociedade civil, sem fins lucrativos, ligada à Igreja Evangélica de Confissão Luterana no Brasil (IECLB). Presta acolhimento institucional, em casas-lares, a pessoas idosas e com deficiência em situação de vulnerabilidade ou risco social. Fica em Taquari (RS), às margens do rio Taquari.",
+  "areas": ["assistencia-social"],
+  "tradicao": "luterana",
+  "ufs": ["RS"],
+  "cnpj": "97.837.561/0001-81",
+  "siteOficial": "https://pellabethania.org.br",
+  "anoFundacao": 1892,
+  "vinculo": {
+    "descricao": "A página institucional declara a associação \"ligada à Igreja Evangélica de Confissão Luterana no Brasil\".",
+    "fonte": {
+      "titulo": "Pella Bethânia: Quem somos",
+      "url": "https://pellabethania.org.br/quem-somos/",
+      "acessadoEm": "2026-11-30"
+    }
+  },
+  "fontes": [
+    {
+      "titulo": "Pella Bethânia: Quem somos (vínculo com a IECLB, finalidade e início em 19/11/1892)",
+      "url": "https://pellabethania.org.br/quem-somos/",
+      "acessadoEm": "2026-11-30"
+    },
+    {
+      "titulo": "Pella Bethânia: Transparência (CNPJ declarado pela entidade)",
+      "url": "https://pellabethania.org.br/transparencia/",
+      "acessadoEm": "2026-11-30"
+    },
+    {
+      "titulo": "Cadastro CNPJ na Receita Federal (via BrasilAPI): ativa, associação privada, Taquari/RS",
+      "url": "https://brasilapi.com.br/api/cnpj/v1/97837561000181",
+      "acessadoEm": "2026-11-30"
+    }
+  ],
+  "verificadoEm": "2026-11-30"
+}

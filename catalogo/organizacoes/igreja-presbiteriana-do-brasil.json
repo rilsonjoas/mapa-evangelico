@@ -1,0 +1,38 @@
+{
+  "id": "igreja-presbiteriana-do-brasil",
+  "nome": "Igreja Presbiteriana do Brasil",
+  "tipo": "denominacao",
+  "status": "publicada",
+  "descricao": "Denominação protestante de tradição reformada, organizada como federação de igrejas locais. Adota as Escrituras Sagradas como única regra de fé e prática e a sua Confissão de Fé e os Catecismos Maior e Breve como sistema de doutrina. A pessoa jurídica tem sede em Brasília (DF).",
+  "areas": ["missoes"],
+  "tradicao": "reformada",
+  "ufs": ["DF"],
+  "cnpj": "00.118.331/0001-20",
+  "siteOficial": "https://www.ipb.org.br",
+  "vinculo": {
+    "descricao": "A Constituição da IPB (Art. 1º) a define como federação de igrejas locais que adota as Escrituras como única regra de fé e prática; o Art. 11 trata da adesão de membros vindos \"de outra igreja evangélica\".",
+    "fonte": {
+      "titulo": "Constituição da Igreja Presbiteriana do Brasil (Secretaria Executiva do Supremo Concílio)",
+      "url": "https://www.executivaipb.com.br/site/constituicao/constituicao.pdf",
+      "acessadoEm": "2026-11-30"
+    }
+  },
+  "fontes": [
+    {
+      "titulo": "Constituição da Igreja Presbiteriana do Brasil, Arts. 1º, 2º e 11",
+      "url": "https://www.executivaipb.com.br/site/constituicao/constituicao.pdf",
+      "acessadoEm": "2026-11-30"
+    },
+    {
+      "titulo": "Cadastro CNPJ na Receita Federal (via BrasilAPI): ativa, organização religiosa, Brasília/DF, aberta em 03/05/1971",
+      "url": "https://brasilapi.com.br/api/cnpj/v1/00118331000120",
+      "acessadoEm": "2026-11-30"
+    },
+    {
+      "titulo": "Site oficial da IPB",
+      "url": "https://www.ipb.org.br",
+      "acessadoEm": "2026-11-30"
+    }
+  ],
+  "verificadoEm": "2026-11-30"
+}

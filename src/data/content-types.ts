@@ -14,6 +14,22 @@ export interface Organization {
   category: string;
   foundedYear?: number;
   location?: string;
+  /** Dados de verificação vindos do catálogo (ver src/lib/catalogo/schema.ts) */
+  catalog?: {
+    cnpj: string;
+    tradicao: string;
+    areas: string[];
+    ufs: string[];
+    vinculo: { descricao: string; fonte: CatalogSource };
+    fontes: CatalogSource[];
+    verificadoEm: string;
+  };
+}
+
+export interface CatalogSource {
+  titulo: string;
+  url: string;
+  acessadoEm: string;
 }
 
 export interface ContentCategory {
@@ -93,21 +109,5 @@ export const CONTENT_CATEGORIES: ContentCategory[] = [
     description: "Instituições de ensino teológico e superior",
     tone: "#262b45", // espaço profundo
     viewAllLabel: "Ver todos os seminários e faculdades",
-  },
-  {
-    id: "livros",
-    name: "Livros",
-    slug: "livros",
-    description: "Livros recomendados para crescimento espiritual e intelectual",
-    tone: "#5c3b24", // couro
-    viewAllLabel: "Ver todos os livros",
-  },
-  {
-    id: "podcasts",
-    name: "Podcasts",
-    slug: "podcasts",
-    description: "Podcasts evangélicos para edificação e aprendizado",
-    tone: "#6e3a2c", // terracota
-    viewAllLabel: "Ver todos os podcasts",
   },
 ];

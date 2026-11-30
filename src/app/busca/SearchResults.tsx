@@ -5,14 +5,14 @@ import { useSearchParams } from "next/navigation";
 import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { CONTENT_CATEGORIES } from "@/data/content-types";
-import { organizations } from "@/data/organizations";
+import { CONTENT_CATEGORIES, Organization } from "@/data/content-types";
 import { searchOrganizations } from "@/lib/search";
 import OrganizationImage from "@/components/content/OrganizationImage";
 
 const MAX_QUERY_LENGTH = 100;
 
-export default function SearchResults() {
+/** `organizations` vem da página (servidor), porque o catálogo é lido do disco. */
+export default function SearchResults({ organizations }: { organizations: Organization[] }) {
   const query = (useSearchParams().get("q") ?? "").slice(0, MAX_QUERY_LENGTH);
   const results = searchOrganizations(organizations, query);
   const categoryById = new Map(CONTENT_CATEGORIES.map((category) => [category.id, category]));

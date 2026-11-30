@@ -119,6 +119,7 @@ export default function Footer() {
           <p>© {new Date().getFullYear()} Mapa Evangélico</p>
           <div className="flex gap-5">
             <Link href="/sobre" className="transition-colors hover:text-foreground">Sobre</Link>
+            <Link href="/criterios" className="transition-colors hover:text-foreground">Critérios</Link>
             <Link href="/termos" className="transition-colors hover:text-foreground">Termos de Uso</Link>
             <Link href="/privacidade" className="transition-colors hover:text-foreground">Privacidade</Link>
             <CookiePreferencesLink className="transition-colors hover:text-foreground" />
