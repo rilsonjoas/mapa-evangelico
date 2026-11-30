@@ -1,6 +1,5 @@
 "use client";
 
-import { Metadata } from "next";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -22,9 +21,7 @@ export default function RecomendacoesPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Aqui você pode implementar o envio do formulário
-    console.log("Formulário enviado:", formData);
-    
+
     // Criar o corpo do email
     const emailBody = `
       Nome: ${formData.nome}
@@ -37,7 +34,7 @@ export default function RecomendacoesPage() {
     `;
     
     // Abrir cliente de email
-    window.location.href = `mailto:recomendacoes@mapaevangelico.com.br?subject=Recomendação: ${formData.titulo}&body=${encodeURIComponent(emailBody)}`;
+    window.location.href = `mailto:recomendacoes@mapaevangelico.com.br?subject=${encodeURIComponent(`Recomendação: ${formData.titulo}`)}&body=${encodeURIComponent(emailBody)}`;
   };
 
   const handleChange = (field: string, value: string) => {

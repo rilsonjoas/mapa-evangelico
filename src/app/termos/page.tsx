@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import { Card, CardContent } from "@/components/ui/card";
-import { FileText, Shield, AlertCircle } from "lucide-react";
+import { FileText, AlertCircle } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Termos de Uso - Mapa Evangélico",
@@ -99,7 +99,7 @@ export default function TermosPage() {
               <CardContent className="p-8">
                 <h3 className="text-xl font-semibold text-foreground mb-4">5. Isenção de Responsabilidade</h3>
                 <p className="text-muted-foreground leading-relaxed">
-                  O material no site do Mapa Evangélico é fornecido "como está". Não oferecemos garantias, 
+                  O material no site do Mapa Evangélico é fornecido &ldquo;como está&rdquo;. Não oferecemos garantias, 
                   expressas ou implícitas, e por este meio renunciamos e negamos todas as outras garantias, 
                   incluindo, sem limitação, garantias implícitas de comercialização, adequação para um propósito específico.
                 </p>

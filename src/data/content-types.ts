@@ -23,6 +23,12 @@ export interface ContentCategory {
   description: string;
   icon?: string;
   color?: string;
+  /** Classes Tailwind do gradiente do topo da página da categoria */
+  heroGradient?: string;
+}
+
+export function getCategory(slug: string): ContentCategory | undefined {
+  return CONTENT_CATEGORIES.find((category) => category.slug === slug);
 }
 
 export interface Article {
@@ -45,6 +51,7 @@ export const CONTENT_CATEGORIES: ContentCategory[] = [
     slug: "denominacoes",
     description: "Principais denominações evangélicas do Brasil",
     color: "bg-blue-500",
+    heroGradient: "from-blue-50 to-cyan-50",
   },
   {
     id: "projetos-sociais",
@@ -52,6 +59,7 @@ export const CONTENT_CATEGORIES: ContentCategory[] = [
     slug: "projetos-sociais",
     description: "Iniciativas sociais e de impacto comunitário",
     color: "bg-green-500",
+    heroGradient: "from-green-50 to-emerald-50",
   },
   {
     id: "confissoes-fe",
@@ -59,6 +67,7 @@ export const CONTENT_CATEGORIES: ContentCategory[] = [
     slug: "confissoes-fe",
     description: "Documentos e declarações doutrinárias fundamentais",
     color: "bg-purple-500",
+    heroGradient: "from-purple-50 to-violet-50",
   },
   {
     id: "organizacoes-paraeclesiasticas",
@@ -66,6 +75,7 @@ export const CONTENT_CATEGORIES: ContentCategory[] = [
     slug: "organizacoes-paraeclesiasticas",
     description: "Organizações que apoiam e complementam o trabalho da igreja",
     color: "bg-orange-500",
+    heroGradient: "from-orange-50 to-amber-50",
   },
   {
     id: "revistas-academicas",
@@ -73,6 +83,7 @@ export const CONTENT_CATEGORIES: ContentCategory[] = [
     slug: "revistas-academicas",
     description: "Publicações acadêmicas e científicas",
     color: "bg-red-500",
+    heroGradient: "from-red-50 to-pink-50",
   },
   {
     id: "seminarios-faculdades",
@@ -80,6 +91,7 @@ export const CONTENT_CATEGORIES: ContentCategory[] = [
     slug: "seminarios-faculdades",
     description: "Instituições de ensino teológico e superior",
     color: "bg-indigo-500",
+    heroGradient: "from-indigo-50 to-blue-50",
   },
   {
     id: "livros",
@@ -87,6 +99,7 @@ export const CONTENT_CATEGORIES: ContentCategory[] = [
     slug: "livros",
     description: "Livros recomendados para crescimento espiritual e intelectual",
     color: "bg-emerald-500",
+    heroGradient: "from-emerald-50 to-green-50",
   },
   {
     id: "podcasts",
@@ -94,5 +107,6 @@ export const CONTENT_CATEGORIES: ContentCategory[] = [
     slug: "podcasts",
     description: "Podcasts evangélicos para edificação e aprendizado",
     color: "bg-pink-500",
+    heroGradient: "from-pink-50 to-rose-50",
   },
 ];

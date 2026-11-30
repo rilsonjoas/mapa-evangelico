@@ -6,8 +6,9 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Menu, Search, X, MapPin } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 import { CONTENT_CATEGORIES } from "@/data/content-types";
+import { TOTAL_EVANGELICAL_POPULATION } from "@/data/statistics";
 import BrazilMap from "@/components/charts/BrazilMap";
 
 export default function Header() {
@@ -22,7 +23,7 @@ export default function Header() {
           <Link href="/" className="flex items-center space-x-3">
             <div className="flex items-center space-x-2">
               <span className="inline-block h-8 w-8 mr-2 align-middle">
-                <img src="/logomarca.svg" alt="Logomarca Mapa Evangélico" className="h-8 w-8" />
+                <Image src="/logomarca.svg" alt="Logomarca Mapa Evangélico" width={32} height={32} className="h-8 w-8" priority />
               </span>
               <div>
                 <h1 className="text-xl font-bold text-foreground">Mapa Evangélico</h1>
@@ -72,6 +73,8 @@ export default function Header() {
             variant="ghost"
             size="sm"
             className="lg:hidden"
+            aria-label={isMenuOpen ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={isMenuOpen}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -124,7 +127,9 @@ export default function Header() {
                 <div className="text-center lg:text-left mb-12 lg:mb-0 lg:w-1/2">
                   <h1 className="text-3xl lg:text-5xl font-bold text-foreground leading-tight mb-6">
                     Neste momento, há <br />
-                    <span className="text-blue-600">64,3 milhões</span> de <br />
+                    <span className="text-blue-600">
+                      {TOTAL_EVANGELICAL_POPULATION.toLocaleString("pt-BR")} milhões
+                    </span> de <br />
                     evangélicos no Brasil
                   </h1>
                   <p className="text-lg text-muted-foreground mb-8 max-w-lg">
@@ -160,17 +165,26 @@ export default function Header() {
                 <p className="text-blue-100 mb-8">
                   Pesquise por denominações, projetos sociais, seminários e muito mais
                 </p>
-                <div className="flex flex-col sm:flex-row gap-2 max-w-md mx-auto">
+                <form
+                  action="/busca"
+                  method="get"
+                  role="search"
+                  className="flex flex-col sm:flex-row gap-2 max-w-md mx-auto"
+                >
                   <Input
                     type="search"
+                    name="q"
+                    required
+                    maxLength={100}
                     placeholder="Digite sua pesquisa..."
+                    aria-label="Termo de busca"
                     className="flex-1 bg-white border-0"
                   />
-                  <Button variant="secondary" size="lg" className="bg-white text-blue-600 hover:bg-blue-50">
+                  <Button type="submit" variant="secondary" size="lg" className="bg-white text-blue-600 hover:bg-blue-50">
                     <Search className="h-4 w-4 mr-2" />
                     Pesquisar
                   </Button>
-                </div>
+                </form>
               </div>
             </div>
           </div>

@@ -1,17 +1,22 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { MapPin, Mail, MessageCircle, Music, Headphones, Camera, Hash, Play } from "lucide-react";
+import { Mail, MessageCircle, Music, Headphones, Camera, Hash, Play } from "lucide-react";
 import { CONTENT_CATEGORIES } from "@/data/content-types";
+import CookiePreferencesLink from "@/components/consent/CookiePreferencesLink";
+
+// Preencha `href` com a URL real de cada perfil; links vazios não são exibidos.
+const SOCIAL_LINKS = [
+  { name: "Instagram", icon: Camera, href: "", color: "text-pink-600" },
+  { name: "Twitter", icon: Hash, href: "", color: "text-blue-400" },
+  { name: "YouTube", icon: Play, href: "", color: "text-red-600" },
+  { name: "Telegram", icon: MessageCircle, href: "", color: "text-blue-500" },
+  { name: "Spotify", icon: Music, href: "", color: "text-green-500" },
+  { name: "Apple Podcasts", icon: Headphones, href: "", color: "text-purple-600" },
+];
 
 export default function Footer() {
-  const socialLinks = [
-    { name: "Instagram", icon: Camera, href: "#", color: "text-pink-600" },
-    { name: "Twitter", icon: Hash, href: "#", color: "text-blue-400" },
-    { name: "YouTube", icon: Play, href: "#", color: "text-red-600" },
-    { name: "Telegram", icon: MessageCircle, href: "#", color: "text-blue-500" },
-    { name: "Spotify", icon: Music, href: "#", color: "text-green-500" },
-    { name: "Apple Podcasts", icon: Headphones, href: "#", color: "text-purple-600" },
-  ];
+  const socialLinks = SOCIAL_LINKS.filter((social) => social.href);
 
   return (
     <footer className="bg-card border-t border-border">
@@ -22,7 +27,7 @@ export default function Footer() {
           <div className="md:col-span-1">
             <div className="flex items-center space-x-2 mb-4">
               <span className="inline-block h-8 w-8 mr-2 align-middle">
-                <img src="/logomarca.svg" alt="Logomarca Mapa Evangélico" className="h-8 w-8" />
+                <Image src="/logomarca.svg" alt="Logomarca Mapa Evangélico" width={32} height={32} className="h-8 w-8" />
               </span>
               <div>
                 <h3 className="text-lg font-bold text-foreground">Mapa Evangélico</h3>
@@ -39,6 +44,9 @@ export default function Footer() {
                   <Link
                     key={social.name}
                     href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.name}
                     className={`p-2 rounded-md hover:bg-accent transition-colors ${social.color} hover:scale-110 transition-transform`}
                   >
                     <IconComponent className="h-4 w-4" />
@@ -95,10 +103,11 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="border-t border-border pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-muted-foreground">
-          <p>© 2025 Mapa Evangélico. Todos os direitos reservados.</p>
+          <p>© {new Date().getFullYear()} Mapa Evangélico. Todos os direitos reservados.</p>
           <div className="flex space-x-6 mt-4 md:mt-0">
             <Link href="/termos" className="hover:text-foreground transition-colors">Termos de Uso</Link>
             <Link href="/privacidade" className="hover:text-foreground transition-colors">Privacidade</Link>
+            <CookiePreferencesLink className="hover:text-foreground transition-colors" />
           </div>
         </div>
       </div>

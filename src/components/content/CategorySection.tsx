@@ -1,9 +1,9 @@
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import Image from "next/image";
 import Link from "next/link";
 import { ExternalLink, MapPin, Calendar } from "lucide-react";
 import { ContentCategory, Organization } from "@/data/content-types";
+import OrganizationImage from "@/components/content/OrganizationImage";
 
 interface CategorySectionProps {
   category: ContentCategory;
@@ -39,12 +39,7 @@ export default function CategorySection({
           {displayItems.map((item) => (
             <Card key={item.id} className="overflow-hidden hover:shadow-lg transition-all duration-300 border-0 shadow-sm hover:-translate-y-1">
               <div className="aspect-video relative bg-muted">
-                <Image
-                  src={item.image || "/images/COBRA-KAI-1024x1024.jpg"}
-                  alt={item.name}
-                  fill
-                  className="object-cover"
-                />
+                <OrganizationImage organization={item} color={category.color} />
               </div>
               <CardHeader className="pb-4">
                 <h3 className="font-semibold text-lg text-foreground line-clamp-2">
@@ -78,9 +73,14 @@ export default function CategorySection({
                 </Button>
                 {item.website && (
                   <Button asChild variant="outline" size="sm">
-                    <Link href={item.website} target="_blank" rel="noopener noreferrer">
+                    <a
+                      href={item.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Site oficial de ${item.name}`}
+                    >
                       <ExternalLink className="h-3 w-3" />
-                    </Link>
+                    </a>
                   </Button>
                 )}
               </CardFooter>

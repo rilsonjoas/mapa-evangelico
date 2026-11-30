@@ -26,13 +26,17 @@ Portal que serve de hub para as organizações evangélicas do Brasil. O objetiv
 - Favicon e ícones compatíveis com todos navegadores
 - Botão de envio de recomendações destacado no footer
 - Termos de Uso e Política de Privacidade
+- Busca simples por nome, descrição e localização (`/busca`)
+- `sitemap.xml`, `robots.txt` e manifest gerados automaticamente
+- Banner de consentimento de cookies (LGPD) controlando o AdSense
+- Headers de segurança (CSP, HSTS, X-Frame-Options etc.) em `next.config.ts`
 
 ## Funcionalidades a Implementar
-- Mapa do site completo (todas seções e subseções)
 - Página de recursos (documentos, biblioteca, glossário)
 - Página de história do protestantismo/evangelicalismo no Brasil
 - Notícias/Blog (opcional)
-- Busca avançada
+- Busca avançada (filtros por categoria, estado, ano)
+- CSP completa em modo de bloqueio (hoje está em report-only)
 - Cadastro e edição de entidades via painel (futuro)
 - Testes de responsividade e usabilidade
 - Otimização de performance (imagens, cache)
@@ -41,20 +45,34 @@ Portal que serve de hub para as organizações evangélicas do Brasil. O objetiv
 
 ## Como rodar o projeto
 
+O projeto usa **pnpm** (há um `pnpm-lock.yaml`). Com Node 20+:
+
 ```bash
-npm install
-npm run dev
-# ou
-yarn install
-yarn dev
+corepack enable          # uma vez só: ativa o pnpm que vem com o Node
+pnpm install
+pnpm dev                 # desenvolvimento em http://localhost:3000
+pnpm lint                # ESLint
+pnpm build && pnpm start # build e servidor de produção, para testar como no ar
+pnpm audit               # checar vulnerabilidades nas dependências
 ```
 
-Acesse [http://localhost:3000](http://localhost:3000) para visualizar.
+### Variáveis de ambiente (opcionais)
+
+Crie um `.env.local` na raiz se precisar:
+
+| Variável | Para quê |
+|---|---|
+| `NEXT_PUBLIC_SITE_URL` | URL pública usada no sitemap e metadados (padrão: `https://mapaevangelico.com.br`) |
+| `NEXT_PUBLIC_ADSENSE_CLIENT_ID` | ID do AdSense (`ca-pub-...`). Sem ele, nenhum anúncio nem banner de cookies aparece |
+| `NEXT_PUBLIC_AMAZON_AFFILIATE_TAG` | Tag de afiliado da Amazon |
 
 ## Estrutura de Pastas
 - `src/app/` - páginas principais
+  - `[categoria]/` - página de cada categoria (gerada a partir de `CONTENT_CATEGORIES`)
+  - `[categoria]/[id]/` - página individual de cada item
 - `src/components/` - componentes visuais
-- `src/data/` - dados das entidades e categorias
+- `src/data/` - dados das entidades e categorias (para incluir um item, basta adicioná-lo em `organizations.ts`)
+- `src/lib/` - utilitários (busca, consentimento, configuração do site)
 - `public/` - imagens, ícones, favicon, logomarca
 
 ## Roadmap resumido

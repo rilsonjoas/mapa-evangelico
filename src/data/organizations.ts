@@ -121,3 +121,10 @@ export const organizations: Organization[] = [
     category: "podcasts",
   },
 ];
+export function getOrganizationsByCategory(categoryId: string): Organization[] {
+  return organizations.filter((org) => org.category === categoryId);
+}
+
+export function getOrganization(categoryId: string, id: string): Organization | undefined {
+  return organizations.find((org) => org.category === categoryId && org.id === id);
+}

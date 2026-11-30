@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { ADSENSE_CLIENT_ID } from "@/lib/adsense";
 
 interface GoogleAdSenseProps {
   adSlot: string;
@@ -11,7 +12,7 @@ interface GoogleAdSenseProps {
 
 declare global {
   interface Window {
-    adsbygoogle: any[];
+    adsbygoogle: Record<string, unknown>[];
   }
 }
 
@@ -31,8 +32,8 @@ export default function GoogleAdSense({
     }
   }, []);
 
-  // Only show ads in production
-  if (process.env.NODE_ENV !== "production") {
+  // Only show ads in production, and only once a real publisher ID is configured
+  if (process.env.NODE_ENV !== "production" || !ADSENSE_CLIENT_ID) {
     return (
       <div className={`bg-gray-200 p-4 text-center text-gray-500 ${className}`}>
         <p>Google AdSense Ad Placeholder</p>
@@ -45,7 +46,7 @@ export default function GoogleAdSense({
     <ins
       className={`adsbygoogle ${className}`}
       style={adStyle}
-      data-ad-client="ca-pub-YOUR_PUBLISHER_ID"
+      data-ad-client={ADSENSE_CLIENT_ID}
       data-ad-slot={adSlot}
       data-ad-format={adFormat}
       data-full-width-responsive="true"

@@ -20,11 +20,16 @@ export default function AmazonAffiliate({
   imageUrl,
   className = "",
 }: AmazonAffiliateProps) {
-  const affiliateLink = `https://amzn.to/${productId}?tag=YOUR_AFFILIATE_TAG`;
+  const affiliateTag = process.env.NEXT_PUBLIC_AMAZON_AFFILIATE_TAG;
+  const affiliateLink = `https://amzn.to/${encodeURIComponent(productId)}${
+    affiliateTag ? `?tag=${encodeURIComponent(affiliateTag)}` : ""
+  }`;
 
   return (
     <div className={`border rounded-lg p-4 bg-white shadow-sm ${className}`}>
       {imageUrl && (
+        // Imagem externa (Amazon); <Image> exigiria liberar o domínio em next.config.
+        // eslint-disable-next-line @next/next/no-img-element
         <img
           src={imageUrl}
           alt={title}
@@ -47,7 +52,7 @@ export default function AmazonAffiliate({
         <a
           href={affiliateLink}
           target="_blank"
-          rel="noopener noreferrer"
+          rel="noopener noreferrer sponsored"
           className="flex items-center justify-center gap-1"
         >
           Ver na Amazon

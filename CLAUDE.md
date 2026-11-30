@@ -8,10 +8,15 @@ This is "Mapa Evangélico" - a Next.js application serving as a hub for evangeli
 
 ## Development Commands
 
-- **Development server**: `npm run dev` (uses Turbopack for faster builds)
-- **Build**: `npm run build` (uses Turbopack)
-- **Production server**: `npm start`
-- **Lint**: `npm run lint` (ESLint with Next.js TypeScript rules)
+Package manager is **pnpm** (`pnpm-lock.yaml`; run `corepack enable` once). Don't use npm/yarn, which would create a second lockfile.
+
+- **Development server**: `pnpm dev` (uses Turbopack for faster builds)
+- **Build**: `pnpm build` (uses Turbopack; also runs lint + type check, so lint errors fail the build)
+- **Production server**: `pnpm start`
+- **Lint**: `pnpm lint` (ESLint with Next.js TypeScript rules)
+- **Dependency audit**: `pnpm audit` (`pnpm.overrides` in package.json pins patched transitive deps, e.g. Next's bundled postcss)
+
+Source files use CRLF line endings.
 
 ## Architecture
 
@@ -19,7 +24,9 @@ This is "Mapa Evangélico" - a Next.js application serving as a hub for evangeli
 - **App Router**: Uses Next.js 15 App Router with TypeScript
 - **Styling**: Tailwind CSS 4 with shadcn/ui components
 - **UI Library**: Radix UI primitives with custom styling
-- **Font**: Sora from Google Fonts
+- **Font**: Inter from Google Fonts (`next/font`)
+- **Routing**: `src/app/[categoria]/page.tsx` and `src/app/[categoria]/[id]/page.tsx` are statically generated from `CONTENT_CATEGORIES` and `organizations` (`dynamicParams = false`, so unknown slugs 404). Static folders (`sobre`, `termos`, `busca`...) take precedence.
+- **Security**: headers/CSP in `next.config.ts` (full CSP is report-only for now). AdSense only loads with `NEXT_PUBLIC_ADSENSE_CLIENT_ID` set and after cookie consent (`src/components/consent/`).
 - **Layout**: Header/Footer layout with flexible main content area
 
 ### Key Components
@@ -34,13 +41,15 @@ This is "Mapa Evangélico" - a Next.js application serving as a hub for evangeli
 - `src/data/statistics.ts` - Statistical data for charts
 
 ### Content Categories
-The application organizes content into 6 main categories:
+The application organizes content into 8 categories (defined in `CONTENT_CATEGORIES`):
 1. Denominações (Denominations)
 2. Projetos Sociais (Social Projects)  
 3. Confissões de Fé (Faith Confessions)
-4. Associações Paraeclesiásticas (Para-ecclesiastical Associations)
+4. Organizações Paraeclesiásticas (Para-ecclesiastical Organizations)
 5. Revistas Acadêmicas (Academic Journals)
 6. Seminários e Faculdades (Seminaries and Colleges)
+7. Livros (Books)
+8. Podcasts
 
 ### Configuration
 - **shadcn/ui**: Configured in `components.json` with New York style
@@ -50,5 +59,5 @@ The application organizes content into 6 main categories:
 
 ### External Integrations
 - Google Charts for Brazil map visualization
-- Google AdSense integration (placeholder in layout)
+- Google AdSense integration (env-driven, consent-gated)
 - Social media links and external organization websites
