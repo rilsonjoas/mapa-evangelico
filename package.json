@@ -11,7 +11,8 @@
     "test:watch": "vitest",
     "catalogo:validar": "tsx scripts/validar-catalogo.ts",
     "typecheck": "tsc --noEmit",
-    "mapa:gerar": "node scripts/gerar-dados-mapa.mjs"
+    "mapa:gerar": "node scripts/gerar-dados-mapa.mjs",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@radix-ui/react-navigation-menu": "^1.4.1",
@@ -30,6 +31,7 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
+    "@playwright/test": "^1.65.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^22.20.7",
     "@types/react": "^19.3.3",

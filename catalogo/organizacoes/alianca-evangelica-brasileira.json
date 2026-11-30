@@ -1,8 +1,8 @@
 {
   "id": "alianca-evangelica-brasileira",
-  "nome": "Aliança Evangélica Brasileira",
+  "nome": "Aliança Cristã Evangélica Brasileira",
   "tipo": "paraeclesiastica",
   "status": "candidata",
-  "pendencia": "Falta o CNPJ e o nome oficial (o card e a lista do vault dizem 'Aliança Cristã Evangélica Brasileira'), e o documento que declare o vínculo.",
+  "pendencia": "Verificação de 30/11/2026: nome oficial e vínculo resolvidos pela Carta de Princípios, Crenças e Valores (https://aliancaevangelica.org.br/wp-content/uploads/2020/04/Carta-de-Princ%C3%ADpios-042020.pdf), que usa 'Aliança Cristã Evangélica Brasileira'. Falta só o CNPJ: não aparece no site, na Carta nem no Relatório Anual 2024, e nenhum agregador o liga à entidade com segurança. Pedir à própria Aliança.",
   "siteOficial": "https://aliancaevangelica.org.br"
 }

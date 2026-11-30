@@ -30,3 +30,9 @@ jobs:
         run: pnpm build
         env:
           NEXT_TELEMETRY_DISABLED: 1
+      - name: Navegador dos testes E2E
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Testes E2E (build de produção, com a CSP aplicada)
+        run: pnpm test:e2e
+        env:
+          NEXT_TELEMETRY_DISABLED: 1

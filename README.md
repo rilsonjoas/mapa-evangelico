@@ -33,15 +33,17 @@ Portal que serve de hub para as organizações evangélicas do Brasil. O objetiv
 - Headers de segurança (CSP, HSTS, X-Frame-Options etc.) em `next.config.ts`
 
 ## Funcionalidades a Implementar
-- Página de recursos (documentos, biblioteca, glossário)
-- Página de história do protestantismo/evangelicalismo no Brasil
-- Notícias/Blog (opcional)
-- Busca avançada (filtros por categoria, estado, ano)
-- Cadastro e edição de entidades via painel (futuro)
-- Testes de responsividade e usabilidade
-- Otimização de performance (imagens, cache)
-- Google Analytics e Search Console
-- Processo de atualização contínua de conteúdo
+- **Catálogo:** verificar e publicar mais entidades (meta do primeiro lote: 50, estratificado por tipo, região e tradição)
+- **Confissões de fé:** coleção em `catalogo/confissoes/` (adiada por decisão de escopo; ver pendências)
+- Página de história do protestantismo no Brasil
+- Busca avançada com filtros (tipo, UF, tradição), quando o catálogo crescer
+
+## Pendências que dependem de decisão
+- **Anúncios:** AdSense e Amazon estão no código, inativos. Decidir se ficam ou saem (se ativar o AdSense, revisar antes a CSP em `next.config.ts`).
+- **Cluster "A Biblioteca":** decidir se o Mapa entra; o rodapé "Conheça também" já liga os projetos.
+- **Publicação:** push para o GitHub (o CI roda a cada push), hospedagem e domínio.
+- **Confissões:** a IPB adota a Confissão de Fé de Westminster (fonte: Manual Presbiteriano 2019, Arts. 1º, 139 e 142, e resoluções do SC/IPB). Falta fonte para o ano exigido pelo esquema e a decisão de quando exibir a coleção.
+- **Candidatas sem CNPJ confirmado:** Aliança Cristã Evangélica Brasileira, CGADB, IEADAM, IBDR, SEPAL e Visão Mundial Brasil (detalhes em cada arquivo de `catalogo/organizacoes/`). Portas Abertas tem CNPJ, mas falta fonte própria declarando a fé evangélica.
 
 ## Como rodar o projeto
 
@@ -56,7 +58,10 @@ pnpm build && pnpm start # build e servidor de produção, para testar como no a
 pnpm audit               # checar vulnerabilidades nas dependências
 pnpm test                # testes (Vitest)
 pnpm typecheck           # checagem de tipos
-pnpm catalogo:validar    # valida o catálogo (o CI roda tudo isso a cada push)
+pnpm catalogo:validar    # valida o catálogo
+pnpm test:e2e            # testes de ponta a ponta (Playwright, usa o Edge no Windows)
+pnpm mapa:gerar          # regenera os dados do mapa a partir das APIs do IBGE
+# o CI roda validação, lint, tipos, testes, build e E2E a cada push
 ```
 
 ### Variáveis de ambiente (opcionais)
@@ -81,14 +86,15 @@ Crie um `.env.local` na raiz se precisar:
 
 ## Roadmap resumido
 - [x] Planejamento estratégico, escopo, público-alvo, marca
-- [x] Identidade visual básica
+- [x] Identidade visual (Design Narniano) e temas claro e escuro
 - [x] Estrutura jurídica e política de privacidade
-- [x] Estrutura inicial do site e categorias
-- [x] Footer, header, favicon, botões principais
-- [ ] Mapa do site, wireframes, mockups
-- [ ] Conteúdo detalhado de cada entidade
-- [ ] Páginas de recursos, história, contato
-- [ ] Testes, SEO, performance, lançamento
+- [x] Rotas por categoria e página de cada entidade, busca, sitemap
+- [x] Catálogo validado (Zod), testes unitários e E2E, CI e página de critérios
+- [x] Mapa por estado com dados oficiais do Censo 2022
+- [x] Segurança: dependências sem vulnerabilidades, headers e CSP aplicada
+- [ ] Primeiro lote de 50 entidades verificadas
+- [ ] Confissões de fé e história do protestantismo
+- [ ] Publicação (hospedagem, domínio) e lançamento
 
 ## Licença
 Projeto aberto para colaboração. Direitos autorais e política de uso definidos nos Termos de Uso e Política de Privacidade.

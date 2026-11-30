@@ -14,7 +14,7 @@ Package manager is **pnpm** (`pnpm-lock.yaml`; run `corepack enable` once). Don'
 - **Build**: `pnpm build` (uses Turbopack; also runs lint + type check, so lint errors fail the build)
 - **Production server**: `pnpm start`
 - **Lint**: `pnpm lint` (ESLint with Next.js TypeScript rules)
-- **Tests / types / catalog**: `pnpm test`, `pnpm typecheck`, `pnpm catalogo:validar` (all run in `.github/workflows/ci.yml`)
+- **Tests / types / catalog**: `pnpm test` (Vitest, `src/**/*.test.ts`), `pnpm test:e2e` (Playwright in `e2e/`, builds into `.next-e2e` and serves on port 3200; uses installed Edge on Windows), `pnpm typecheck`, `pnpm catalogo:validar`. All run in `.github/workflows/ci.yml`. E2E fails on any console error or CSP violation.
 - **Verification build without breaking a running `pnpm dev`**: `NEXT_DIST_DIR=.next-verify pnpm build`, then `git checkout -- tsconfig.json`
 - **Dependency audit**: `pnpm audit` (`pnpm.overrides` in package.json pins patched transitive deps, e.g. Next's bundled postcss)
 
