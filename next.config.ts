@@ -12,14 +12,14 @@ const enforcedCsp = [
 
 // Política completa em modo report-only: o navegador só registra violações no
 // console. Depois de validar que nada aparece, troque para enforcement.
-// Google Charts (mapa do Brasil) carrega de gstatic.com; AdSense de googlesyndication.
+// Só o AdSense (inativo sem NEXT_PUBLIC_ADSENSE_CLIENT_ID) carrega recursos de terceiros.
 const reportOnlyCsp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.gstatic.com https://www.google.com https://pagead2.googlesyndication.com`,
-  "style-src 'self' 'unsafe-inline' https://www.gstatic.com https://fonts.googleapis.com",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://pagead2.googlesyndication.com`,
+  "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
-  "font-src 'self' data: https://fonts.gstatic.com",
-  `connect-src 'self' https://www.gstatic.com https://www.google.com https://pagead2.googlesyndication.com${isDev ? " ws:" : ""}`,
+  "font-src 'self' data:",
+  `connect-src 'self' https://pagead2.googlesyndication.com${isDev ? " ws:" : ""}`,
   "frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com",
   enforcedCsp,
 ].join("; ");

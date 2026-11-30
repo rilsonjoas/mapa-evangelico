@@ -1,72 +1,96 @@
-"use client";
+import { CENSO_FONTE, MAPA_VIEWBOX, UFS_MAPA } from "@/data/mapa-ufs";
 
-import { useEffect, useState } from "react";
-import { useTheme } from "next-themes";
-import { Chart } from "react-google-charts";
-import { evangelicalStatistics } from "@/data/statistics";
+// Faixas do percentual de evangélicos (pessoas de 10 anos ou mais). O Censo 2022
+// vai de 15,6% (PI) a 44,8% (AC). Cores em --map-1..5 (globals.css), por tema.
+const FAIXAS = [
+  { ate: 20, rotulo: "até 20%" },
+  { ate: 25, rotulo: "20 a 25%" },
+  { ate: 30, rotulo: "25 a 30%" },
+  { ate: 35, rotulo: "30 a 35%" },
+  { ate: Infinity, rotulo: "35% ou mais" },
+];
 
-// Escalas do Design Narniano. Países vizinhos (contexto do GeoChart) ficam num
-// neutro bem distinto do menor percentual, para não parecerem estados.
-const PALETTE = {
-  light: {
-    neighbors: "#efe9e0",
-    scale: ["#dcc79c", "#b49a60", "#7a4e2d", "#4b2e39"],
-  },
-  dark: {
-    neighbors: "#2a2018",
-    scale: ["#5c4632", "#8a6a3f", "#b49a60", "#ecdcae"],
-  },
-};
+const percentual = (evangelicas: number, total: number) => (100 * evangelicas) / total;
+const formatarPct = (valor: number) =>
+  valor.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const faixaDe = (pct: number) => FAIXAS.findIndex((f) => pct < f.ate) + 1;
 
-// Códigos ISO 3166-2 são inequívocos; nomes dependem da geocodificação do Google.
-// O nome por extenso vai no rótulo formatado (`f`), que aparece no tooltip.
-const ISO_BY_STATE: Record<string, string> = {
-  Acre: "BR-AC", Alagoas: "BR-AL", "Amapá": "BR-AP", Amazonas: "BR-AM", Bahia: "BR-BA",
-  "Ceará": "BR-CE", "Distrito Federal": "BR-DF", "Espírito Santo": "BR-ES", "Goiás": "BR-GO",
-  "Maranhão": "BR-MA", "Mato Grosso": "BR-MT", "Mato Grosso do Sul": "BR-MS",
-  "Minas Gerais": "BR-MG", "Pará": "BR-PA", "Paraíba": "BR-PB", "Paraná": "BR-PR",
-  Pernambuco: "BR-PE", "Piauí": "BR-PI", "Rio de Janeiro": "BR-RJ",
-  "Rio Grande do Norte": "BR-RN", "Rio Grande do Sul": "BR-RS", "Rondônia": "BR-RO",
-  Roraima: "BR-RR", "Santa Catarina": "BR-SC", "São Paulo": "BR-SP", Sergipe: "BR-SE",
-  Tocantins: "BR-TO",
-};
-
+/** Mapa coroplético das UFs em SVG puro, renderizado no servidor (sem JavaScript). */
 export default function BrazilMap() {
-  const data = [
-    ["Estado", "Evangélicos (%)"],
-    ...evangelicalStatistics.map((item) => [
-      { v: ISO_BY_STATE[item.state] ?? item.state, f: item.state },
-      item.percentage,
-    ]),
-  ];
-
-  const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  const palette = mounted && resolvedTheme === "dark" ? PALETTE.dark : PALETTE.light;
-
-  const options = {
-    region: "BR",
-    resolution: "provinces",
-    backgroundColor: "transparent",
-    datalessRegionColor: palette.neighbors,
-    defaultColor: palette.neighbors,
-    colorAxis: { colors: palette.scale },
-    legend: "none",
-    keepAspectRatio: true,
-    tooltip: { textStyle: { fontName: "Inter", fontSize: 13 } },
-  };
+  const ufs = UFS_MAPA.map((uf) => {
+    const pct = percentual(uf.evangelicas, uf.total);
+    return { ...uf, pct, faixa: faixaDe(pct) };
+  });
 
   return (
-    <div className="h-full w-full">
-      <Chart
-        chartType="GeoChart"
-        width="100%"
-        height="100%"
-        data={data}
-        options={options}
-        loader={<div className="h-full w-full animate-pulse rounded-xl bg-muted/60" />}
-      />
+    <div>
+      <svg
+        viewBox={MAPA_VIEWBOX}
+        role="img"
+        aria-labelledby="mapa-titulo"
+        className="h-auto w-full [&_path]:transition-[filter] [&_path]:duration-200 [&_path:hover]:brightness-110"
+      >
+        <title id="mapa-titulo">
+          Mapa do Brasil com o percentual de evangélicos por estado, segundo o Censo 2022. Os números estão na tabela
+          abaixo do mapa.
+        </title>
+        {ufs.map((uf) => (
+          <path
+            key={uf.codigo}
+            d={uf.d}
+            fill={`var(--map-${uf.faixa})`}
+            stroke="var(--card)"
+            strokeWidth={1.2}
+            strokeLinejoin="round"
+          >
+            <title>{`${uf.nome}: ${formatarPct(uf.pct)}% de evangélicos`}</title>
+          </path>
+        ))}
+      </svg>
+
+      <ul className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground" aria-label="Legenda">
+        {FAIXAS.map((faixa, index) => (
+          <li key={faixa.rotulo} className="flex items-center gap-1.5">
+            <span
+              className="inline-block h-3 w-3 rounded-sm ring-1 ring-border"
+              style={{ backgroundColor: `var(--map-${index + 1})` }}
+              aria-hidden="true"
+            />
+            {faixa.rotulo}
+          </li>
+        ))}
+      </ul>
+
+      <details className="mt-4 text-sm">
+        <summary className="cursor-pointer text-center text-xs text-muted-foreground transition-colors hover:text-foreground">
+          Ver os números por estado
+        </summary>
+        <div className="mt-3 max-h-72 overflow-y-auto rounded-md border border-border">
+          <table className="w-full text-left text-xs">
+            <caption className="sr-only">
+              Percentual de evangélicos entre as {CENSO_FONTE.universo}, por estado
+            </caption>
+            <thead className="sticky top-0 bg-secondary text-muted-foreground">
+              <tr>
+                <th scope="col" className="px-3 py-2 font-medium">Estado</th>
+                <th scope="col" className="px-3 py-2 text-right font-medium">Evangélicos</th>
+                <th scope="col" className="px-3 py-2 text-right font-medium">%</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[...ufs]
+                .sort((a, b) => b.pct - a.pct)
+                .map((uf) => (
+                  <tr key={uf.codigo} className="border-t border-border">
+                    <th scope="row" className="px-3 py-1.5 font-normal">{uf.nome}</th>
+                    <td className="px-3 py-1.5 text-right tabular-nums">{uf.evangelicas.toLocaleString("pt-BR")}</td>
+                    <td className="px-3 py-1.5 text-right tabular-nums">{formatarPct(uf.pct)}</td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
     </div>
   );
 }

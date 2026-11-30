@@ -35,7 +35,7 @@ Source files use CRLF line endings.
 
 ### Key Components
 - `src/components/content/CategorySection.tsx` - Displays organization categories
-- `src/components/charts/BrazilMap.tsx` - Interactive Brazil map using Google Charts
+- `src/components/charts/BrazilMap.tsx` - Server-rendered SVG choropleth (no JS). Data and paths in the generated `src/data/mapa-ufs.ts`; regenerate with `pnpm mapa:gerar` (IBGE malhas API + Census 2022 SIDRA table 10183). Never hand-edit the numbers.
 - `src/components/navigation/Header.tsx` & `Footer.tsx` - Site navigation
 - `src/components/ui/` - shadcn/ui component library
 
@@ -62,6 +62,6 @@ The application organizes content into 6 categories (`CONTENT_CATEGORIES`). Cata
 - **Tailwind**: Version 4 with CSS variables enabled
 
 ### External Integrations
-- Google Charts for Brazil map visualization
+- IBGE public APIs (only at generation time, via `pnpm mapa:gerar`)
 - Google AdSense integration (env-driven, consent-gated)
 - Social media links and external organization websites

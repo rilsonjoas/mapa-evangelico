@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/content/PageHero";
 import { catalogStats } from "@/data/organizations";
+import { BRASIL, CENSO_FONTE } from "@/data/mapa-ufs";
 
 export const metadata: Metadata = {
   title: "Critérios e metodologia",
@@ -112,9 +113,18 @@ export default function CriteriosPage() {
 
         <Section id="dados" eyebrow="Dados" title="Estatísticas">
           <p>
-            O número de evangélicos no Brasil vem do Censo Demográfico 2022 do IBGE (47,4 milhões, 26,9% da população
-            de 10 anos ou mais). Os percentuais por estado do mapa da página inicial ainda estão em revisão e serão
-            substituídos pelos dados do Censo, com a fonte indicada.
+            O total nacional e o mapa por estado da página inicial vêm da mesma fonte: o Censo Demográfico 2022 do IBGE,{" "}
+            <a href={CENSO_FONTE.url} target="_blank" rel="noopener noreferrer" className="link-classic">
+              tabela 10183 do SIDRA
+            </a>
+            , que conta as {CENSO_FONTE.universo} que se declararam evangélicas:{" "}
+            {BRASIL.evangelicas.toLocaleString("pt-BR")} pessoas, ou{" "}
+            {((100 * BRASIL.evangelicas) / BRASIL.total).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%.
+          </p>
+          <p>
+            A divulgação preliminar do IBGE, de junho de 2025, arredondava esses números para 47,4 milhões e 26,9%. Os
+            dados do mapa são gerados por um script público a partir das APIs do IBGE, e qualquer pessoa pode
+            reproduzi-los.
           </p>
         </Section>
       </div>

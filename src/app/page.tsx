@@ -7,7 +7,7 @@ import { CONTENT_CATEGORIES } from "@/data/content-types";
 import { getOrganizationsByCategory } from "@/data/organizations";
 import {
   EVANGELICAL_SOURCE,
-  STATE_DATA_VERIFIED,
+  EVANGELICAL_SOURCE_URL,
   TOTAL_EVANGELICAL_POPULATION,
   TOTAL_EVANGELICAL_SHARE,
 } from "@/data/statistics";
@@ -82,13 +82,13 @@ export default function Home() {
               <span className="absolute right-3 top-2 text-sm text-ornament" aria-hidden="true">✦</span>
               <span className="absolute bottom-2 left-3 text-sm text-ornament" aria-hidden="true">✦</span>
               <span className="absolute bottom-2 right-3 text-sm text-ornament" aria-hidden="true">✦</span>
-              <div className="aspect-square">
-                <BrazilMap />
-              </div>
+              <BrazilMap />
             </div>
             <figcaption className="mt-3 text-center text-xs text-muted-foreground">
-              Percentual de evangélicos por estado
-              {!STATE_DATA_VERIFIED && " · dados em revisão"}
+              Percentual de evangélicos por estado, entre as pessoas de 10 anos ou mais ·{" "}
+              <a href={EVANGELICAL_SOURCE_URL} target="_blank" rel="noopener noreferrer" className="link-classic">
+                {EVANGELICAL_SOURCE}
+              </a>
             </figcaption>
           </figure>
         </div>

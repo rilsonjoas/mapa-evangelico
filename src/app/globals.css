@@ -82,6 +82,13 @@
   --capitular: #4b2e39;           /* vinho sobre o pergaminho: 11.23:1 */
   --shelf: #7a4e2d;               /* tábua da prateleira */
   --hero-glow: rgba(255, 255, 255, 0.9);
+
+  /* Mapa: 5 faixas, do pergaminho ao vinho (mais evangélicos = mais escuro) */
+  --map-1: #ecdfc4;
+  --map-2: #d6bd8c;
+  --map-3: #b49a60;
+  --map-4: #8a6342;
+  --map-5: #5a3740;
 }
 
 .dark {
@@ -110,6 +117,15 @@
   --capitular: #c9ad6e;
   --shelf: #4a3222;
   --hero-glow: rgba(180, 154, 96, 0.14);
+
+  /* Escuro: mais evangélicos = cor mais forte (dourado mais saturado e intenso).
+     As faixas baixas ficam apagadas, perto do fundo; nunca esbranquiçadas, que
+     o olho lê como "fraco". */
+  --map-1: #45352a;
+  --map-2: #65492f;
+  --map-3: #8f6631;
+  --map-4: #b88b3e;
+  --map-5: #dcb150;
 }
 
 @layer base {
