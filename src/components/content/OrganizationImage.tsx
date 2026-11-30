@@ -4,15 +4,17 @@ import { cn } from "@/lib/utils";
 
 interface OrganizationImageProps {
   organization: Organization;
-  /** Cor de fundo do placeholder (classe Tailwind da categoria) */
-  color?: string;
+  /** Tom de couro da categoria (hex) */
+  tone?: string;
   className?: string;
   sizes?: string;
   priority?: boolean;
+  /** "sm" para miniaturas (ex.: resultados de busca) */
+  size?: "md" | "sm";
 }
 
 function initials(name: string) {
-  const ignored = new Set(["de", "da", "do", "das", "dos", "e", "para", "o", "a"]);
+  const ignored = new Set(["de", "da", "do", "das", "dos", "e", "para", "o", "a", "the", "of", "for"]);
   return name
     .split(/\s+/)
     .filter((word) => word && !ignored.has(word.toLowerCase()))
@@ -22,15 +24,17 @@ function initials(name: string) {
 }
 
 /**
- * Imagem do item; sem `image` cadastrada, mostra as iniciais sobre a cor da categoria.
+ * Imagem do item. Sem `image` cadastrada, desenha uma capa de livro em couro
+ * na cor da categoria, com as iniciais gravadas em dourado (conceito "A Biblioteca").
  * O contêiner pai precisa ter `position: relative` e tamanho definido.
  */
 export default function OrganizationImage({
   organization,
-  color = "bg-slate-500",
+  tone,
   className,
-  sizes = "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw",
+  sizes = "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw",
   priority,
+  size = "md",
 }: OrganizationImageProps) {
   if (organization.image) {
     return (
@@ -48,13 +52,14 @@ export default function OrganizationImage({
   return (
     <div
       aria-hidden="true"
-      className={cn(
-        "absolute inset-0 flex items-center justify-center text-white/90",
-        color,
-        className
-      )}
+      className={cn("book-cover", size === "sm" && "gap-1 after:!inset-1.5", className)}
+      style={{ "--tone": tone } as React.CSSProperties}
     >
-      <span className="text-4xl font-bold tracking-wider">{initials(organization.name)}</span>
+      {size === "md" && <span className="text-[0.65rem] tracking-[0.5em] text-dourado">✦</span>}
+      <span className={cn("font-display font-semibold tracking-wide", size === "md" ? "text-5xl" : "text-2xl")}>
+        {initials(organization.name)}
+      </span>
+      <span className={cn("h-px bg-dourado/70", size === "md" ? "w-10" : "w-5")} />
     </div>
   );
 }

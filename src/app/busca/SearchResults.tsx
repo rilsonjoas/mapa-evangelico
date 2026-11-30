@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { CONTENT_CATEGORIES } from "@/data/content-types";
 import { organizations } from "@/data/organizations";
 import { searchOrganizations } from "@/lib/search";
+import OrganizationImage from "@/components/content/OrganizationImage";
 
 const MAX_QUERY_LENGTH = 100;
 
@@ -28,7 +29,7 @@ export default function SearchResults() {
           aria-label="Termo de busca"
           className="flex-1"
         />
-        <Button type="submit" className="bg-blue-600 hover:bg-blue-700">
+        <Button type="submit">
           <Search className="h-4 w-4" />
           Pesquisar
         </Button>
@@ -62,15 +63,23 @@ export default function SearchResults() {
                 <li key={`${org.category}/${org.id}`}>
                   <Link
                     href={`/${org.category}/${org.id}`}
-                    className="block rounded-lg border border-border p-5 hover:shadow-md transition-shadow"
+                    className="card-lift group flex gap-5 rounded-lg border border-border bg-card p-4"
                   >
-                    {category && (
-                      <span className="text-xs font-medium uppercase tracking-wide text-blue-600">
-                        {category.name}
+                    <span className="relative hidden h-24 w-[4.5rem] shrink-0 overflow-hidden rounded-sm sm:block">
+                      <OrganizationImage
+                        organization={org}
+                        tone={category?.tone}
+                        sizes="72px"
+                        size="sm"
+                      />
+                    </span>
+                    <span className="min-w-0">
+                      {category && <span className="eyebrow">{category.name}</span>}
+                      <span className="mt-1 block font-display text-2xl font-semibold leading-tight text-foreground group-hover:text-primary">
+                        {org.name}
                       </span>
-                    )}
-                    <h2 className="text-lg font-semibold text-foreground mt-1">{org.name}</h2>
-                    <p className="text-sm text-muted-foreground line-clamp-2 mt-1">{org.description}</p>
+                      <span className="mt-1 line-clamp-2 block font-serif text-muted-foreground">{org.description}</span>
+                    </span>
                   </Link>
                 </li>
               );

@@ -1,9 +1,10 @@
 import { Metadata } from "next";
 import { Card, CardContent } from "@/components/ui/card";
-import { Shield, Eye, Cookie, Database } from "lucide-react";
+import { Eye, Cookie, Database } from "lucide-react";
+import PageHero from "@/components/content/PageHero";
 
 export const metadata: Metadata = {
-  title: "Política de Privacidade - Mapa Evangélico",
+  title: "Política de Privacidade",
   description: "Política de privacidade e proteção de dados do portal Mapa Evangélico",
 };
 
@@ -11,29 +12,19 @@ export default function PrivacidadePage() {
   return (
     <div className="min-h-screen bg-background">
       {/* Hero Section */}
-      <div className="bg-gradient-to-br from-green-50 via-white to-blue-50 py-16">
-        <div className="container mx-auto px-4 text-center">
-          <div className="flex justify-center mb-6">
-            <div className="p-4 bg-green-600 rounded-full">
-              <Shield className="h-12 w-12 text-white" />
-            </div>
-          </div>
-          <h1 className="text-4xl font-bold text-foreground mb-4">
-            Política de Privacidade
-          </h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Como coletamos, usamos e protegemos suas informações pessoais
-          </p>
-        </div>
-      </div>
+      <PageHero
+        eyebrow="Documentos"
+        title="Política de Privacidade"
+        subtitle="Como coletamos, usamos e protegemos suas informações pessoais."
+      />
 
       {/* Content Section */}
       <div className="py-16">
         <div className="container mx-auto px-4 max-w-4xl">
-          <Card className="mb-8 border-0 shadow-lg">
+          <Card className="mb-8 border border-border shadow-none">
             <CardContent className="p-8">
               <div className="flex items-center mb-6">
-                <Eye className="h-8 w-8 text-green-600 mr-3" />
+                <Eye className="h-8 w-8 text-ornament mr-3" />
                 <h2 className="text-2xl font-bold text-foreground">Transparência</h2>
               </div>
               <p className="text-muted-foreground leading-relaxed">
@@ -44,10 +35,10 @@ export default function PrivacidadePage() {
           </Card>
 
           <div className="space-y-8">
-            <Card className="border-0 shadow-md">
+            <Card className="border border-border shadow-none">
               <CardContent className="p-8">
                 <div className="flex items-center mb-4">
-                  <Database className="h-6 w-6 text-blue-600 mr-3" />
+                  <Database className="h-6 w-6 text-ornament mr-3" />
                   <h3 className="text-xl font-semibold text-foreground">1. Informações que Coletamos</h3>
                 </div>
                 <div className="space-y-4 text-muted-foreground">
@@ -72,7 +63,7 @@ export default function PrivacidadePage() {
               </CardContent>
             </Card>
 
-            <Card className="border-0 shadow-md">
+            <Card className="border border-border shadow-none">
               <CardContent className="p-8">
                 <h3 className="text-xl font-semibold text-foreground mb-4">2. Como Usamos suas Informações</h3>
                 <p className="text-muted-foreground leading-relaxed mb-4">
@@ -88,10 +79,10 @@ export default function PrivacidadePage() {
               </CardContent>
             </Card>
 
-            <Card className="border-0 shadow-md">
+            <Card className="border border-border shadow-none">
               <CardContent className="p-8">
                 <div className="flex items-center mb-4">
-                  <Cookie className="h-6 w-6 text-orange-600 mr-3" />
+                  <Cookie className="h-6 w-6 text-ornament mr-3" />
                   <h3 className="text-xl font-semibold text-foreground">3. Cookies e Tecnologias Similares</h3>
                 </div>
                 <p className="text-muted-foreground leading-relaxed mb-4">
@@ -110,7 +101,7 @@ export default function PrivacidadePage() {
               </CardContent>
             </Card>
 
-            <Card className="border-0 shadow-md">
+            <Card className="border border-border shadow-none">
               <CardContent className="p-8">
                 <h3 className="text-xl font-semibold text-foreground mb-4">4. Compartilhamento de Informações</h3>
                 <p className="text-muted-foreground leading-relaxed mb-4">
@@ -125,7 +116,7 @@ export default function PrivacidadePage() {
               </CardContent>
             </Card>
 
-            <Card className="border-0 shadow-md">
+            <Card className="border border-border shadow-none">
               <CardContent className="p-8">
                 <h3 className="text-xl font-semibold text-foreground mb-4">5. Proteção de Dados</h3>
                 <p className="text-muted-foreground leading-relaxed">
@@ -136,7 +127,7 @@ export default function PrivacidadePage() {
               </CardContent>
             </Card>
 
-            <Card className="border-0 shadow-md">
+            <Card className="border border-border shadow-none">
               <CardContent className="p-8">
                 <h3 className="text-xl font-semibold text-foreground mb-4">6. Seus Direitos (LGPD)</h3>
                 <p className="text-muted-foreground leading-relaxed mb-4">
@@ -152,7 +143,7 @@ export default function PrivacidadePage() {
               </CardContent>
             </Card>
 
-            <Card className="border-0 shadow-md">
+            <Card className="border border-border shadow-none">
               <CardContent className="p-8">
                 <h3 className="text-xl font-semibold text-foreground mb-4">7. Retenção de Dados</h3>
                 <p className="text-muted-foreground leading-relaxed">
@@ -162,7 +153,7 @@ export default function PrivacidadePage() {
               </CardContent>
             </Card>
 
-            <Card className="border-0 shadow-md">
+            <Card className="border border-border shadow-none">
               <CardContent className="p-8">
                 <h3 className="text-xl font-semibold text-foreground mb-4">8. Alterações nesta Política</h3>
                 <p className="text-muted-foreground leading-relaxed">
@@ -172,7 +163,7 @@ export default function PrivacidadePage() {
               </CardContent>
             </Card>
 
-            <Card className="border-0 shadow-md">
+            <Card className="border border-border shadow-none">
               <CardContent className="p-8">
                 <h3 className="text-xl font-semibold text-foreground mb-4">9. Contato</h3>
                 <p className="text-muted-foreground leading-relaxed">
@@ -180,7 +171,7 @@ export default function PrivacidadePage() {
                   entre em contato conosco:{" "}
                   <a 
                     href="mailto:privacidade@mapaevangelico.com.br" 
-                    className="text-blue-600 hover:text-blue-700 font-medium"
+                    className="link-classic font-medium"
                   >
                     privacidade@mapaevangelico.com.br
                   </a>

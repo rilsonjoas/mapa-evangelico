@@ -24,7 +24,9 @@ Source files use CRLF line endings.
 - **App Router**: Uses Next.js 15 App Router with TypeScript
 - **Styling**: Tailwind CSS 4 with shadcn/ui components
 - **UI Library**: Radix UI primitives with custom styling
-- **Font**: Inter from Google Fonts (`next/font`)
+- **Visual identity**: "Design Narniano" (same system as Bíblia na Arte / Gerador C. S. Lewis; guide in the owner's vault, "Identidade Visual - Guia Técnico (Código)"). Parchment/vinho/dourado palette as tokens in `src/app/globals.css`; no blue or orange. Light + dark ("Biblioteca à noite") via `next-themes`. Measure WCAG contrast when adding colors (gold on light backgrounds fails).
+- **Fonts** (`next/font`, self-hosted): Cormorant Garamond for headings (`font-display`), EB Garamond for reading text (`font-serif`), Inter for UI (`font-sans`).
+- **Concept "A Biblioteca"**: categories are shelves, items are books. Each category has a leather `tone` in `CONTENT_CATEGORIES`; items without an image render as a book cover (`OrganizationImage`). Shared pieces: `PageHero`, `.ornament-divider`, `.signature-italic`, `.capitular`, `.frame-arch`, `.shelf`.
 - **Routing**: `src/app/[categoria]/page.tsx` and `src/app/[categoria]/[id]/page.tsx` are statically generated from `CONTENT_CATEGORIES` and `organizations` (`dynamicParams = false`, so unknown slugs 404). Static folders (`sobre`, `termos`, `busca`...) take precedence.
 - **Security**: headers/CSP in `next.config.ts` (full CSP is report-only for now). AdSense only loads with `NEXT_PUBLIC_ADSENSE_CLIENT_ID` set and after cookie consent (`src/components/consent/`).
 - **Layout**: Header/Footer layout with flexible main content area

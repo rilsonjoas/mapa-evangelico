@@ -35,7 +35,7 @@ export default function GoogleAdSense({
   // Only show ads in production, and only once a real publisher ID is configured
   if (process.env.NODE_ENV !== "production" || !ADSENSE_CLIENT_ID) {
     return (
-      <div className={`bg-gray-200 p-4 text-center text-gray-500 ${className}`}>
+      <div className={`bg-muted p-4 text-center text-muted-foreground ${className}`}>
         <p>Google AdSense Ad Placeholder</p>
         <p className="text-xs">Slot: {adSlot}</p>
       </div>

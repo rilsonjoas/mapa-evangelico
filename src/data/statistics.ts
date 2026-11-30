@@ -33,4 +33,13 @@ export const evangelicalStatistics: StateData[] = [
   { state: "Tocantins", percentage: 35 },
 ];
 
-export const TOTAL_EVANGELICAL_POPULATION = 64.3; // millions
+// Censo Demográfico 2022 (IBGE), resultados de religião divulgados em junho de 2025:
+// 47,4 milhões de evangélicos, 26,9% da população de 10 anos ou mais.
+// O valor anterior (64,3 milhões) não tinha fonte e não batia com o Censo.
+export const TOTAL_EVANGELICAL_POPULATION = 47.4; // milhões
+export const TOTAL_EVANGELICAL_SHARE = 26.9; // %
+export const EVANGELICAL_SOURCE = "Censo 2022, IBGE";
+
+// ATENÇÃO: os percentuais por estado acima ainda não têm fonte nem ano
+// documentados. Conferir com o Censo 2022 antes de divulgar o site.
+export const STATE_DATA_VERIFIED = false;

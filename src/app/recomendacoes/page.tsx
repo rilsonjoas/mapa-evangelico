@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { MessageSquare, Send, Lightbulb } from "lucide-react";
+import { MessageSquare, Send } from "lucide-react";
+import PageHero from "@/components/content/PageHero";
 import { useState } from "react";
 
 export default function RecomendacoesPage() {
@@ -44,30 +45,19 @@ export default function RecomendacoesPage() {
   return (
     <div className="min-h-screen bg-background">
       {/* Hero Section */}
-      <div className="bg-gradient-to-br from-purple-50 via-white to-blue-50 py-16">
-        <div className="container mx-auto px-4 text-center">
-          <div className="flex justify-center mb-6">
-            <div className="p-4 bg-purple-600 rounded-full">
-              <Lightbulb className="h-12 w-12 text-white" />
-            </div>
-          </div>
-          <h1 className="text-4xl font-bold text-foreground mb-4">
-            Envie suas Recomendações
-          </h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Compartilhe conosco livros, podcasts, organizações ou recursos que você considera valiosos 
-            para a comunidade evangélica
-          </p>
-        </div>
-      </div>
+      <PageHero
+        eyebrow="Colabore"
+        title="Envie uma recomendação"
+        subtitle="Conhece uma organização, publicação ou recurso que deveria estar nesta estante? Conte para nós."
+      />
 
       {/* Form Section */}
       <div className="py-16">
         <div className="container mx-auto px-4 max-w-4xl">
-          <Card className="border-0 shadow-lg">
+          <Card className="border border-border shadow-none">
             <CardHeader className="text-center pb-8">
               <div className="flex items-center justify-center mb-4">
-                <MessageSquare className="h-8 w-8 text-purple-600 mr-3" />
+                <MessageSquare className="h-8 w-8 text-ornament mr-3" />
                 <h2 className="text-2xl font-bold text-foreground">Formulário de Recomendação</h2>
               </div>
               <p className="text-muted-foreground">
@@ -192,7 +182,7 @@ export default function RecomendacoesPage() {
                   <Button 
                     type="submit" 
                     size="lg" 
-                    className="bg-purple-600 hover:bg-purple-700 min-w-[200px]"
+                    className="min-w-[200px]"
                   >
                     <Send className="h-4 w-4 mr-2" />
                     Enviar Recomendação
@@ -204,7 +194,7 @@ export default function RecomendacoesPage() {
 
           {/* Information Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
-            <Card className="border-0 shadow-md">
+            <Card className="border border-border shadow-none">
               <CardContent className="p-6">
                 <h3 className="font-semibold text-foreground mb-3">O que aceitamos?</h3>
                 <ul className="text-sm text-muted-foreground space-y-2">
@@ -218,7 +208,7 @@ export default function RecomendacoesPage() {
               </CardContent>
             </Card>
 
-            <Card className="border-0 shadow-md">
+            <Card className="border border-border shadow-none">
               <CardContent className="p-6">
                 <h3 className="font-semibold text-foreground mb-3">Como avaliamos?</h3>
                 <ul className="text-sm text-muted-foreground space-y-2">
@@ -234,13 +224,13 @@ export default function RecomendacoesPage() {
           </div>
 
           {/* Contact Info */}
-          <Card className="mt-8 border-0 shadow-md bg-gradient-to-br from-blue-50 to-purple-50">
+          <Card className="mt-8 border border-border bg-secondary/50 shadow-none">
             <CardContent className="p-6 text-center">
               <p className="text-sm text-muted-foreground">
                 <strong>Dúvidas?</strong> Entre em contato conosco através do email:{" "}
                 <a 
                   href="mailto:recomendacoes@mapaevangelico.com.br" 
-                  className="text-purple-600 hover:text-purple-700 font-medium"
+                  className="link-classic font-medium"
                 >
                   recomendacoes@mapaevangelico.com.br
                 </a>

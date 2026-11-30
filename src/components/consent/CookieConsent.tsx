@@ -72,7 +72,7 @@ export default function CookieConsent() {
               <Button variant="outline" size="sm" onClick={() => setConsent("rejected")}>
                 Recusar
               </Button>
-              <Button size="sm" className="bg-blue-600 hover:bg-blue-700" onClick={() => setConsent("accepted")}>
+              <Button size="sm" onClick={() => setConsent("accepted")}>
                 Aceitar
               </Button>
             </div>

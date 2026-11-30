@@ -13,8 +13,9 @@ Portal que serve de hub para as organizações evangélicas do Brasil. O objetiv
 - **Next.js** com TypeScript
 - **Tailwind CSS** para estilização
 - **shadcn/ui** para componentes visuais
-- **Identidade visual**: logomarca, favicon, cores e fontes personalizadas
-- **SEO** e acessibilidade básica
+- **Identidade visual**: Design Narniano (o mesmo da Bíblia na Arte), com paleta de pergaminho, vinho e dourado, fontes Cormorant Garamond, EB Garamond e Inter, e temas claro e escuro
+- **Conceito "A Biblioteca"**: cada categoria é uma prateleira e cada organização um livro
+- **SEO** e acessibilidade (contraste WCAG AA medido, link para pular ao conteúdo, foco visível)
 
 ## Funcionalidades Implementadas
 - Página inicial com categorias em formato de biblioteca/prateleiras

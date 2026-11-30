@@ -1,113 +1,127 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Mail, MessageCircle, Music, Headphones, Camera, Hash, Play } from "lucide-react";
+import { Mail } from "lucide-react";
 import { CONTENT_CATEGORIES } from "@/data/content-types";
 import CookiePreferencesLink from "@/components/consent/CookiePreferencesLink";
 
 // Preencha `href` com a URL real de cada perfil; links vazios não são exibidos.
-const SOCIAL_LINKS = [
-  { name: "Instagram", icon: Camera, href: "", color: "text-pink-600" },
-  { name: "Twitter", icon: Hash, href: "", color: "text-blue-400" },
-  { name: "YouTube", icon: Play, href: "", color: "text-red-600" },
-  { name: "Telegram", icon: MessageCircle, href: "", color: "text-blue-500" },
-  { name: "Spotify", icon: Music, href: "", color: "text-green-500" },
-  { name: "Apple Podcasts", icon: Headphones, href: "", color: "text-purple-600" },
+const SOCIAL_LINKS: { name: string; href: string }[] = [
+  { name: "Instagram", href: "" },
+  { name: "YouTube", href: "" },
+  { name: "Telegram", href: "" },
+];
+
+// Projetos irmãos do cluster "A Biblioteca" (mesmo rodapé dos outros sites)
+const CLUSTER_LINKS = [
+  { label: "Narniano", href: "https://narniano.com" },
+  { label: "Bíblia na Arte", href: "https://biblianaarte.narniano.com" },
+  { label: "Scriptorium Divinum", href: "https://scriptorium.narniano.com" },
+  { label: "Lecionário", href: "https://lecionario.narniano.com" },
+  { label: "Citações de C. S. Lewis", href: "https://cslewis.narniano.com" },
 ];
 
 export default function Footer() {
   const socialLinks = SOCIAL_LINKS.filter((social) => social.href);
 
   return (
-    <footer className="bg-card border-t border-border">
-      <div className="container mx-auto px-4 py-16">
-        {/* Main Footer Content */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
-          {/* Brand */}
-          <div className="md:col-span-1">
-            <div className="flex items-center space-x-2 mb-4">
-              <span className="inline-block h-8 w-8 mr-2 align-middle">
-                <Image src="/logomarca.svg" alt="Logomarca Mapa Evangélico" width={32} height={32} className="h-8 w-8" />
+    <footer className="texture-paper mt-auto border-t border-border bg-secondary/60">
+      <div className="container mx-auto px-4 pb-10 pt-14">
+        <div className="grid gap-10 md:grid-cols-12">
+          <div className="md:col-span-4">
+            <Link href="/" className="inline-flex items-center gap-2.5">
+              <Image src="/logomarca.svg" alt="" width={36} height={36} className="h-9 w-9" />
+              <span className="font-display text-2xl font-semibold text-foreground">
+                Mapa <span className="signature-italic font-medium">Evangélico</span>
               </span>
-              <div>
-                <h3 className="text-lg font-bold text-foreground">Mapa Evangélico</h3>
-                <p className="text-xs text-muted-foreground">Portal das organizações evangélicas</p>
-              </div>
-            </div>
-            <p className="text-sm text-muted-foreground mb-4">
-              Conectando e mapeando o diverso mundo evangélico brasileiro.
+            </Link>
+            <p className="mt-4 max-w-sm font-serif text-[1.05rem] leading-relaxed text-muted-foreground">
+              O mosaico da fé evangélica brasileira: unidade no essencial, diversidade no resto.
             </p>
-            <div className="flex space-x-3">
-              {socialLinks.map((social) => {
-                const IconComponent = social.icon;
-                return (
-                  <Link
-                    key={social.name}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.name}
-                    className={`p-2 rounded-md hover:bg-accent transition-colors ${social.color} hover:scale-110 transition-transform`}
-                  >
-                    <IconComponent className="h-4 w-4" />
-                  </Link>
-                );
-              })}
-            </div>
+            {socialLinks.length > 0 && (
+              <ul className="mt-4 flex gap-4 text-sm">
+                {socialLinks.map((social) => (
+                  <li key={social.name}>
+                    <a href={social.href} target="_blank" rel="noopener noreferrer" className="link-classic">
+                      {social.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
 
-          {/* Navigation Links */}
-          <div className="md:col-span-2">
-            <h4 className="text-sm font-semibold text-foreground mb-4">Categorias</h4>
-            <div className="grid grid-cols-2 gap-2">
+          <nav aria-label="Categorias" className="md:col-span-5">
+            <h2 className="eyebrow mb-4">Estante</h2>
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
               {CONTENT_CATEGORIES.map((category) => (
-                <Link
-                  key={category.id}
-                  href={`/${category.slug}`}
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  {category.name}
-                </Link>
+                <li key={category.id}>
+                  <Link
+                    href={`/${category.slug}`}
+                    className="text-foreground/80 transition-colors hover:text-primary"
+                  >
+                    {category.name}
+                  </Link>
+                </li>
               ))}
-              <Link
-                href="/sobre"
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-              >
-                Sobre
-              </Link>
-            </div>
-          </div>
+            </ul>
+          </nav>
 
-          {/* Contact */}
-          <div className="md:col-span-1">
-            <h4 className="text-sm font-semibold text-foreground mb-4">Contato</h4>
-            <div className="space-y-3">
-              <Link
-                href="mailto:contato@mapaevangelico.com.br"
-                className="flex items-center text-sm text-muted-foreground hover:text-foreground transition-colors group"
-              >
-                <Mail className="h-4 w-4 mr-2 text-blue-600 group-hover:scale-110 transition-transform" />
-                contato@mapaevangelico.com.br
-              </Link>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                Sugestões, colaborações e parcerias são sempre bem-vindas!
-              </p>
-              <Button asChild variant="outline" size="lg" className="border-blue-200 text-blue-600 hover:bg-blue-600 hover:text-white w-full mt-4 font-semibold">
-                <Link href="/recomendacoes">
-                  Envie suas recomendações
-                </Link>
-              </Button>
-            </div>
+          <div className="md:col-span-3">
+            <h2 className="eyebrow mb-4">Contato</h2>
+            <a
+              href="mailto:contato@mapaevangelico.com.br"
+              className="inline-flex items-center gap-2 text-sm text-foreground/80 transition-colors hover:text-primary"
+            >
+              <Mail className="h-4 w-4 text-ornament" aria-hidden="true" />
+              contato@mapaevangelico.com.br
+            </a>
+            <p className="mt-3 text-sm text-muted-foreground">
+              Conhece uma organização que deveria estar aqui?
+            </p>
+            <Link
+              href="/recomendacoes"
+              className="mt-4 inline-flex items-center rounded-md border border-primary/30 px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+            >
+              Envie uma recomendação
+            </Link>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="border-t border-border pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-muted-foreground">
-          <p>© {new Date().getFullYear()} Mapa Evangélico. Todos os direitos reservados.</p>
-          <div className="flex space-x-6 mt-4 md:mt-0">
-            <Link href="/termos" className="hover:text-foreground transition-colors">Termos de Uso</Link>
-            <Link href="/privacidade" className="hover:text-foreground transition-colors">Privacidade</Link>
-            <CookiePreferencesLink className="hover:text-foreground transition-colors" />
+        <div className="mt-12 flex flex-col items-center gap-2.5 text-center">
+          <span className="eyebrow">Conheça também</span>
+          <nav aria-label="Outros projetos do cluster A Biblioteca">
+            <ul className="flex flex-wrap items-baseline justify-center gap-y-1.5 text-xs text-foreground/80">
+              {CLUSTER_LINKS.map((link, index) => (
+                <Fragment key={link.href}>
+                  {index > 0 && (
+                    <li aria-hidden="true" className="mx-2.5 text-ornament">
+                      ✦
+                    </li>
+                  )}
+                  <li>
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-1 underline-offset-2 transition-colors hover:decoration-2 hover:text-primary"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                </Fragment>
+              ))}
+            </ul>
+          </nav>
+        </div>
+
+        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row">
+          <p>© {new Date().getFullYear()} Mapa Evangélico</p>
+          <div className="flex gap-5">
+            <Link href="/sobre" className="transition-colors hover:text-foreground">Sobre</Link>
+            <Link href="/termos" className="transition-colors hover:text-foreground">Termos de Uso</Link>
+            <Link href="/privacidade" className="transition-colors hover:text-foreground">Privacidade</Link>
+            <CookiePreferencesLink className="transition-colors hover:text-foreground" />
           </div>
         </div>
       </div>

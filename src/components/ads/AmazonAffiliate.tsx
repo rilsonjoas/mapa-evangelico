@@ -26,7 +26,7 @@ export default function AmazonAffiliate({
   }`;
 
   return (
-    <div className={`border rounded-lg p-4 bg-white shadow-sm ${className}`}>
+    <div className={`border rounded-lg p-4 bg-card shadow-sm ${className}`}>
       {imageUrl && (
         // Imagem externa (Amazon); <Image> exigiria liberar o domínio em next.config.
         // eslint-disable-next-line @next/next/no-img-element
@@ -38,10 +38,10 @@ export default function AmazonAffiliate({
       )}
       <h4 className="font-semibold text-sm mb-2 line-clamp-2">{title}</h4>
       {description && (
-        <p className="text-xs text-gray-600 mb-2 line-clamp-2">{description}</p>
+        <p className="text-xs text-muted-foreground mb-2 line-clamp-2">{description}</p>
       )}
       {price && (
-        <p className="text-sm font-bold text-green-600 mb-3">{price}</p>
+        <p className="text-sm font-bold text-primary mb-3">{price}</p>
       )}
       <Button
         asChild
@@ -59,7 +59,7 @@ export default function AmazonAffiliate({
           <ExternalLink className="h-3 w-3" />
         </a>
       </Button>
-      <p className="text-xs text-gray-400 text-center mt-2">
+      <p className="text-xs text-muted-foreground text-center mt-2">
         Link afiliado - Podemos receber comissão
       </p>
     </div>

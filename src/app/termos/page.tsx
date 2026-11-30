@@ -1,9 +1,10 @@
 import { Metadata } from "next";
 import { Card, CardContent } from "@/components/ui/card";
-import { FileText, AlertCircle } from "lucide-react";
+import { AlertCircle } from "lucide-react";
+import PageHero from "@/components/content/PageHero";
 
 export const metadata: Metadata = {
-  title: "Termos de Uso - Mapa Evangélico",
+  title: "Termos de Uso",
   description: "Termos de uso e condições de utilização do portal Mapa Evangélico",
 };
 
@@ -11,29 +12,19 @@ export default function TermosPage() {
   return (
     <div className="min-h-screen bg-background">
       {/* Hero Section */}
-      <div className="bg-gradient-to-br from-blue-50 via-white to-purple-50 py-16">
-        <div className="container mx-auto px-4 text-center">
-          <div className="flex justify-center mb-6">
-            <div className="p-4 bg-blue-600 rounded-full">
-              <FileText className="h-12 w-12 text-white" />
-            </div>
-          </div>
-          <h1 className="text-4xl font-bold text-foreground mb-4">
-            Termos de Uso
-          </h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Condições gerais de uso do portal Mapa Evangélico
-          </p>
-        </div>
-      </div>
+      <PageHero
+        eyebrow="Documentos"
+        title="Termos de Uso"
+        subtitle="Condições gerais de uso do Mapa Evangélico."
+      />
 
       {/* Content Section */}
       <div className="py-16">
         <div className="container mx-auto px-4 max-w-4xl">
-          <Card className="mb-8 border-0 shadow-lg">
+          <Card className="mb-8 border border-border shadow-none">
             <CardContent className="p-8">
               <div className="flex items-center mb-6">
-                <AlertCircle className="h-8 w-8 text-blue-600 mr-3" />
+                <AlertCircle className="h-8 w-8 text-ornament mr-3" />
                 <h2 className="text-2xl font-bold text-foreground">Última atualização</h2>
               </div>
               <p className="text-muted-foreground">
@@ -43,7 +34,7 @@ export default function TermosPage() {
           </Card>
 
           <div className="space-y-8">
-            <Card className="border-0 shadow-md">
+            <Card className="border border-border shadow-none">
               <CardContent className="p-8">
                 <h3 className="text-xl font-semibold text-foreground mb-4">1. Aceitação dos Termos</h3>
                 <p className="text-muted-foreground leading-relaxed">
@@ -54,7 +45,7 @@ export default function TermosPage() {
               </CardContent>
             </Card>
 
-            <Card className="border-0 shadow-md">
+            <Card className="border border-border shadow-none">
               <CardContent className="p-8">
                 <h3 className="text-xl font-semibold text-foreground mb-4">2. Uso do Conteúdo</h3>
                 <p className="text-muted-foreground leading-relaxed mb-4">
@@ -69,7 +60,7 @@ export default function TermosPage() {
               </CardContent>
             </Card>
 
-            <Card className="border-0 shadow-md">
+            <Card className="border border-border shadow-none">
               <CardContent className="p-8">
                 <h3 className="text-xl font-semibold text-foreground mb-4">3. Limitações</h3>
                 <p className="text-muted-foreground leading-relaxed mb-4">
@@ -84,7 +75,7 @@ export default function TermosPage() {
               </CardContent>
             </Card>
 
-            <Card className="border-0 shadow-md">
+            <Card className="border border-border shadow-none">
               <CardContent className="p-8">
                 <h3 className="text-xl font-semibold text-foreground mb-4">4. Informações das Organizações</h3>
                 <p className="text-muted-foreground leading-relaxed">
@@ -95,7 +86,7 @@ export default function TermosPage() {
               </CardContent>
             </Card>
 
-            <Card className="border-0 shadow-md">
+            <Card className="border border-border shadow-none">
               <CardContent className="p-8">
                 <h3 className="text-xl font-semibold text-foreground mb-4">5. Isenção de Responsabilidade</h3>
                 <p className="text-muted-foreground leading-relaxed">
@@ -106,7 +97,7 @@ export default function TermosPage() {
               </CardContent>
             </Card>
 
-            <Card className="border-0 shadow-md">
+            <Card className="border border-border shadow-none">
               <CardContent className="p-8">
                 <h3 className="text-xl font-semibold text-foreground mb-4">6. Limitações</h3>
                 <p className="text-muted-foreground leading-relaxed">
@@ -117,7 +108,7 @@ export default function TermosPage() {
               </CardContent>
             </Card>
 
-            <Card className="border-0 shadow-md">
+            <Card className="border border-border shadow-none">
               <CardContent className="p-8">
                 <h3 className="text-xl font-semibold text-foreground mb-4">7. Modificações</h3>
                 <p className="text-muted-foreground leading-relaxed">
@@ -127,14 +118,14 @@ export default function TermosPage() {
               </CardContent>
             </Card>
 
-            <Card className="border-0 shadow-md">
+            <Card className="border border-border shadow-none">
               <CardContent className="p-8">
                 <h3 className="text-xl font-semibold text-foreground mb-4">8. Contato</h3>
                 <p className="text-muted-foreground leading-relaxed">
                   Se você tiver dúvidas sobre estes Termos de Uso, entre em contato conosco através do email:{" "}
                   <a 
                     href="mailto:contato@mapaevangelico.com.br" 
-                    className="text-blue-600 hover:text-blue-700 font-medium"
+                    className="link-classic font-medium"
                   >
                     contato@mapaevangelico.com.br
                   </a>

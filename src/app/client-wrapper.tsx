@@ -20,9 +20,9 @@ export default function ClientWrapper({
   }, [pathname]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div className="flex min-h-screen flex-col bg-background">
       <Header />
-      <main className="flex-1">
+      <main id="conteudo" tabIndex={-1} className="flex-1 focus:outline-none">
         {children}
       </main>
       <Footer />

@@ -1,7 +1,7 @@
-/* Importações de fontes unificadas para o Reino */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+/* Mapa Evangélico — Design Narniano (cluster "A Biblioteca").
+   Fonte do sistema: "Identidade Visual - Guia Técnico (Código)" no vault, com a
+   Bíblia na Arte como base visual (papel quente, vinho e dourado).
+   Fontes vêm do next/font em layout.tsx (self-hosted, sem requisição ao Google). */
 
 @import "tailwindcss";
 @import "tw-animate-css";
@@ -11,188 +11,312 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ornament: var(--ornament);
+
+  /* Cores de marca, fixas (não variam por tema) */
+  --color-vinho: #4b2e39;
+  --color-canela: #7a4e2d;
+  --color-dourado: #b49a60;
+  --color-bege-areia: #eae0d5;
+  --color-creme: #f5f1e8;
+  --color-luz-estelar: #f4efe1;
+  --color-grafite: #1c1c1c;
+
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: var(--font-eb-garamond), Georgia, serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+
+  --ease-liturgico: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-vela: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root {
-  /* === REINO UNIFIED TOKENS === */
-  /* Tipografia unificada */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-serif: 'EB Garamond', Georgia, serif;
-  --font-display: 'Playfair Display', Georgia, serif;
-  
-  /* Espaçamentos unificados */
-  --space-1: 0.25rem;   --space-2: 0.5rem;    --space-3: 0.75rem;   
-  --space-4: 1rem;      --space-5: 1.25rem;   --space-6: 1.5rem;    
-  --space-8: 2rem;      --space-10: 2.5rem;   --space-12: 3rem;     
-  --space-16: 4rem;     --space-20: 5rem;     --space-24: 6rem;
-  
-  /* Bordas e raios unificados */
-  --radius-sm: 0.375rem; --radius-base: 0.5rem; --radius-md: 0.75rem;  
-  --radius-lg: 1rem;     --radius-xl: 1.5rem;   --radius-full: 9999px;
-  
-  /* Sombras unificadas */
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-base: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-  
-  /* Transições unificadas */
-  --duration-fast: 150ms; --duration-normal: 250ms; --duration-slow: 350ms;
-  --timing-ease: cubic-bezier(0.4, 0, 0.2, 1);
-  
-  /* === CORES ESPECÍFICAS DO PROJETO === */
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --radius: 0.5rem;
+
+  /* Pergaminho claro. Contrastes medidos (WCAG) contra --background:
+     foreground 14.75:1, muted-foreground 6.18:1 (5.39:1 sobre --secondary),
+     primary/vinho 11.23:1, signature/canela 6.65:1. Escuro: muted 8.70:1, dourado 8.68:1. */
+  --background: #faf7f1;
+  --foreground: #2a211b;
+  --card: #fffdf9;
+  --card-foreground: #2a211b;
+  --popover: #fffdf9;
+  --popover-foreground: #2a211b;
+  --primary: #4b2e39;
+  --primary-foreground: #f5f1e8;
+  --secondary: #efe7da;
+  --secondary-foreground: #2a211b;
+  --muted: #efe7da;
+  --muted-foreground: #6a5a4b;
+  --accent: #eadfca;
+  --accent-foreground: #2a211b;
+  --destructive: #a63a2c;
+  --border: #e2d6c3;
+  --input: #dccfba;
+  --ring: #b49a60;
+
+  /* Papéis de cor que mudam por tema */
+  --ornament: #b49a60;            /* filetes e ✦ (decorativo) */
+  --signature: #7a4e2d;           /* itálico-assinatura: canela no claro */
+  --capitular: #4b2e39;           /* vinho sobre o pergaminho: 11.23:1 */
+  --shelf: #7a4e2d;               /* tábua da prateleira */
+  --hero-glow: rgba(255, 255, 255, 0.9);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  /* A Biblioteca à noite: couro quente, brasa dourada. */
+  --background: #17100c;
+  --foreground: #f1e9dc;
+  --card: #211812;
+  --card-foreground: #f1e9dc;
+  --popover: #211812;
+  --popover-foreground: #f1e9dc;
+  --primary: #c9ad6e;
+  --primary-foreground: #17100c;
+  --secondary: #2d2219;
+  --secondary-foreground: #f1e9dc;
+  --muted: #2d2219;
+  --muted-foreground: #bfae96;
+  --accent: #35281d;
+  --accent-foreground: #f1e9dc;
+  --destructive: #e07a63;
+  --border: #3a2c21;
+  --input: #463627;
+  --ring: #c9ad6e;
+
+  --ornament: #b49a60;
+  --signature: #c9ad6e;
+  --capitular: #c9ad6e;
+  --shelf: #4a3222;
+  --hero-glow: rgba(180, 154, 96, 0.14);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  
+
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-background text-foreground antialiased;
     font-family: var(--font-sans);
     line-height: 1.6;
   }
-  
-  html {
-    scroll-behavior: smooth;
-  }
-  
-  /* === TIPOGRAFIA UNIFICADA REINO === */
-  .font-display { font-family: var(--font-display); }
-  .font-serif { font-family: var(--font-serif); }
-  .font-sans { font-family: var(--font-sans); }
-  
-  /* Headings - Display font para elegância */
-  h1, h2, h3, h4, h5, h6 {
+
+  h1, h2, h3, h4 {
     font-family: var(--font-display);
     font-weight: 600;
-    line-height: 1.25;
-    letter-spacing: -0.025em;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
   }
-  
-  h1 { font-size: 3.75rem; font-weight: 700; } /* 60px */
-  h2 { font-size: 3rem; }     /* 48px */
-  h3 { font-size: 2.25rem; }  /* 36px */
-  h4 { font-size: 1.875rem; } /* 30px */
-  h5 { font-size: 1.5rem; }   /* 24px */
-  h6 { font-size: 1.25rem; }  /* 20px */
-  
-  /* Reading text - Serif para textos informativos */
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-dourado) 35%, transparent);
+  }
+}
+
+@layer components {
+  /* Rótulo em caps espaçadas acima de títulos ("eyebrow") */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+
+  /* Itálico como gesto assinatura da identidade */
+  .signature-italic {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 500;
+    color: var(--signature);
+  }
+
   .reading-text {
     font-family: var(--font-serif);
     font-size: 1.125rem;
-    line-height: 1.75;
+    line-height: 1.8;
   }
-  
-  /* Labels técnicos */
-  .label-tech {
-    font-family: var(--font-sans);
-    font-size: 0.875rem;
-    font-weight: 500;
-    letter-spacing: 0.025em;
-    text-transform: uppercase;
+
+  /* Capitular iluminada no primeiro parágrafo */
+  .capitular > p:first-of-type::first-letter,
+  p.capitular::first-letter {
+    font-family: var(--font-display);
+    font-size: 3.4em;
+    font-weight: 700;
+    line-height: 0.8;
+    float: left;
+    margin: 0.06em 0.12em 0 0;
+    color: var(--capitular);
+  }
+
+  /* Divisor ornamental: — ✦ — */
+  .ornament-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    color: var(--ornament);
+  }
+  .ornament-divider::before,
+  .ornament-divider::after {
+    content: "";
+    width: 56px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--ornament));
+  }
+  .ornament-divider::after {
+    background: linear-gradient(270deg, transparent, var(--ornament));
+  }
+
+  /* Fundo "Pergaminho Iluminado": luz caindo de cima */
+  .bg-pergaminho {
+    background:
+      radial-gradient(ellipse 90% 60% at 50% -10%, var(--hero-glow), transparent 60%),
+      linear-gradient(180deg, var(--background) 0%, var(--secondary) 100%);
+  }
+
+  /* Granulação de papel, sobreposta com ::after */
+  .texture-paper {
+    position: relative;
+    isolation: isolate;
+  }
+  .texture-paper::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Capa de livro: couro na cor da categoria (--tone) com filete dourado */
+  .book-cover {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    color: var(--color-luz-estelar);
+    background-color: var(--tone, var(--color-vinho));
+    background-image:
+      radial-gradient(ellipse 70% 60% at 50% 35%, rgba(255, 255, 255, 0.12), transparent 70%),
+      linear-gradient(90deg, rgba(0, 0, 0, 0.28) 0, rgba(0, 0, 0, 0) 9%, rgba(255, 255, 255, 0.06) 11%, rgba(0, 0, 0, 0) 14%),
+      radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      radial-gradient(circle at 80% 80%, rgba(0, 0, 0, 0.12) 1px, transparent 1px);
+    background-size: auto, auto, 48px 48px, 48px 48px;
+  }
+  .book-cover::after {
+    content: "";
+    position: absolute;
+    inset: 10px 10px 10px 18px;
+    border: 1px solid color-mix(in srgb, var(--color-dourado) 70%, transparent);
+    outline: 1px solid color-mix(in srgb, var(--color-dourado) 30%, transparent);
+    outline-offset: 3px;
+    border-radius: 2px;
+    pointer-events: none;
+  }
+
+  /* Moldura em arco (nicho de capela) para a página de detalhe */
+  .frame-arch {
+    border-radius: 999px 999px 0.5rem 0.5rem;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px var(--ornament),
+      0 0 0 6px var(--card),
+      0 0 0 7px color-mix(in srgb, var(--ornament) 50%, transparent),
+      0 18px 40px -18px rgba(28, 20, 14, 0.45);
+  }
+
+  /* Tábua de prateleira sob as grades de livros */
+  .shelf {
+    position: relative;
+  }
+  .shelf::after {
+    content: "";
+    display: block;
+    height: 10px;
+    margin-top: 2.25rem;
+    border-radius: 2px;
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--shelf) 85%, white) 0, var(--shelf) 35%, color-mix(in srgb, var(--shelf) 70%, black) 100%);
+    box-shadow: 0 10px 18px -10px rgba(28, 20, 14, 0.55);
+  }
+
+  .link-classic {
+    color: var(--primary);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--ornament) 70%, transparent);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.25s var(--ease-vela);
+  }
+  .link-classic:hover {
+    text-decoration-color: var(--primary);
+  }
+
+  .card-lift {
+    transition:
+      transform 0.45s var(--ease-vela),
+      box-shadow 0.45s var(--ease-vela);
+  }
+  .card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px -20px rgba(75, 46, 57, 0.45);
+  }
+
+  .animate-fade-up {
+    animation: fade-up 0.7s var(--ease-vela) both;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

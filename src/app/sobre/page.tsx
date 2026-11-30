@@ -1,137 +1,122 @@
 import { Metadata } from "next";
-import { Card, CardContent } from "@/components/ui/card";
-import { MapPin, Target, Users, Mail, Heart, Book, Building, GraduationCap } from "lucide-react";
+import Link from "next/link";
+import { Mail } from "lucide-react";
+import PageHero from "@/components/content/PageHero";
+import CategoryIcon from "@/components/content/CategoryIcon";
 
 export const metadata: Metadata = {
-  title: "Sobre - Mapa Evangélico",
-  description: "Conheça a missão e objetivos do Mapa Evangélico, o portal das organizações evangélicas do Brasil",
+  title: "Sobre",
+  description:
+    "Conheça a missão e os objetivos do Mapa Evangélico, o diretório das organizações evangélicas do Brasil.",
 };
+
+const OFFERINGS = [
+  {
+    categoryId: "denominacoes",
+    title: "Denominações",
+    text: "As principais denominações evangélicas do Brasil, suas histórias e características.",
+  },
+  {
+    categoryId: "projetos-sociais",
+    title: "Projetos sociais",
+    text: "Iniciativas de impacto comunitário e transformação social mantidas por evangélicos.",
+  },
+  {
+    categoryId: "confissoes-fe",
+    title: "Confissões de fé",
+    text: "Documentos doutrinários que moldaram e ainda moldam a fé evangélica.",
+  },
+  {
+    categoryId: "seminarios-faculdades",
+    title: "Educação teológica",
+    text: "Seminários, faculdades e revistas acadêmicas evangélicas.",
+  },
+];
 
 export default function SobrePage() {
   return (
-    <div className="min-h-screen bg-background">
-      {/* Hero Section */}
-      <div className="bg-gradient-to-br from-blue-50 via-white to-purple-50 py-16">
-        <div className="container mx-auto px-4 text-center">
-          <div className="flex justify-center mb-6">
-            <div className="p-4 bg-blue-600 rounded-full">
-              <MapPin className="h-12 w-12 text-white" />
-            </div>
+    <>
+      <PageHero
+        eyebrow="Sobre o projeto"
+        title="Sobre o Mapa Evangélico"
+        subtitle="Um diretório que conecta e mapeia o diverso mundo evangélico brasileiro."
+      />
+
+      <div className="container mx-auto max-w-3xl px-4 py-14 sm:py-20">
+        <section aria-labelledby="missao">
+          <p className="eyebrow mb-3">Nossa missão</p>
+          <h2 id="missao" className="mb-6 text-3xl text-foreground sm:text-4xl">
+            Unidade no essencial, diversidade no resto
+          </h2>
+          <div className="capitular reading-text space-y-5 text-foreground/90">
+            <p>
+              Queremos ser um lugar onde cristãos e não cristãos possam compreender melhor o
+              cristianismo evangélico brasileiro. Apesar das diferenças denominacionais e litúrgicas,
+              existe um núcleo de crenças e valores que une a vasta comunidade evangélica do país.
+            </p>
+            <p>
+              O Mapa reúne essas expressões lado a lado, como livros de uma mesma estante, para que
+              cada uma possa ser conhecida em seus próprios termos.
+            </p>
           </div>
-          <h1 className="text-4xl font-bold text-foreground mb-4">
-            Sobre o Mapa Evangélico
-          </h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Um portal que conecta e mapeia o diverso mundo evangélico brasileiro, 
-            criando pontes de entendimento e conhecimento.
+        </section>
+
+        <div className="ornament-divider my-14 text-sm" aria-hidden="true">✦</div>
+
+        <section aria-labelledby="oferecemos">
+          <p className="eyebrow mb-3">Na estante</p>
+          <h2 id="oferecemos" className="mb-8 text-3xl text-foreground sm:text-4xl">
+            O que você encontra aqui
+          </h2>
+          <ul className="grid gap-5 sm:grid-cols-2">
+            {OFFERINGS.map((item) => (
+              <li key={item.categoryId} className="rounded-lg border border-border bg-card p-6">
+                <CategoryIcon categoryId={item.categoryId} className="mb-4 h-6 w-6 text-ornament" />
+                <h3 className="text-2xl text-foreground">{item.title}</h3>
+                <p className="mt-2 font-serif text-[1.02rem] leading-relaxed text-muted-foreground">{item.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <div className="ornament-divider my-14 text-sm" aria-hidden="true">✦</div>
+
+        <section aria-labelledby="publico">
+          <p className="eyebrow mb-3">Para quem</p>
+          <h2 id="publico" className="mb-6 text-3xl text-foreground sm:text-4xl">Público</h2>
+          <p className="reading-text text-foreground/90">
+            O Mapa é para cristãos e não cristãos que buscam informações confiáveis sobre o
+            cristianismo evangélico no Brasil. O foco está nas denominações protestantes históricas e
+            pentecostais clássicas, numa visão ampla e respeitosa da diversidade evangélica brasileira.
           </p>
-        </div>
-      </div>
+        </section>
 
-      {/* Content Section */}
-      <div className="py-16">
-        <div className="container mx-auto px-4 max-w-4xl">
-          {/* Mission Card */}
-          <Card className="mb-12 border-0 shadow-lg">
-            <CardContent className="p-8">
-              <div className="flex items-center mb-6">
-                <Target className="h-8 w-8 text-blue-600 mr-3" />
-                <h2 className="text-2xl font-bold text-foreground">Nossa Missão</h2>
-              </div>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                Ser um portal abrangente para cristãos e não-cristãos compreenderem melhor o cristianismo evangélico brasileiro. 
-                Demonstramos que, apesar das diferenças denominacionais e litúrgicas, existe um núcleo de crenças e 
-                valores fundamentais que une a vasta comunidade evangélica do país.
-              </p>
-            </CardContent>
-          </Card>
-
-          {/* What we offer */}
-          <div className="mb-12">
-            <div className="flex items-center mb-8">
-              <Heart className="h-8 w-8 text-blue-600 mr-3" />
-              <h2 className="text-2xl font-bold text-foreground">O que oferecemos</h2>
-            </div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <Card className="border-0 shadow-md">
-                <CardContent className="p-6">
-                  <Building className="h-8 w-8 text-blue-500 mb-3" />
-                  <h3 className="font-semibold text-foreground mb-2">Denominações</h3>
-                  <p className="text-sm text-muted-foreground">
-                    Principais denominações evangélicas do Brasil, suas histórias e características
-                  </p>
-                </CardContent>
-              </Card>
-
-              <Card className="border-0 shadow-md">
-                <CardContent className="p-6">
-                  <Users className="h-8 w-8 text-green-500 mb-3" />
-                  <h3 className="font-semibold text-foreground mb-2">Projetos Sociais</h3>
-                  <p className="text-sm text-muted-foreground">
-                    Iniciativas de impacto comunitário e transformação social
-                  </p>
-                </CardContent>
-              </Card>
-
-              <Card className="border-0 shadow-md">
-                <CardContent className="p-6">
-                  <Book className="h-8 w-8 text-purple-500 mb-3" />
-                  <h3 className="font-semibold text-foreground mb-2">Confissões de Fé</h3>
-                  <p className="text-sm text-muted-foreground">
-                    Documentos doutrinários fundamentais que moldam a fé evangélica
-                  </p>
-                </CardContent>
-              </Card>
-
-              <Card className="border-0 shadow-md">
-                <CardContent className="p-6">
-                  <GraduationCap className="h-8 w-8 text-indigo-500 mb-3" />
-                  <h3 className="font-semibold text-foreground mb-2">Educação Teológica</h3>
-                  <p className="text-sm text-muted-foreground">
-                    Seminários, faculdades e revistas acadêmicas evangélicas
-                  </p>
-                </CardContent>
-              </Card>
-            </div>
+        <section
+          aria-labelledby="contato"
+          className="mt-16 rounded-xl border border-border bg-pergaminho px-6 py-10 text-center sm:px-10"
+        >
+          <span className="text-ornament" aria-hidden="true">✦ ✧ ✦</span>
+          <h2 id="contato" className="mt-3 text-3xl text-foreground">Fale conosco</h2>
+          <p className="mx-auto mt-3 max-w-md font-serif text-lg text-muted-foreground">
+            Sugestões, colaborações ou dúvidas? Escreva para nós ou envie uma recomendação.
+          </p>
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <a
+              href="mailto:contato@mapaevangelico.com.br"
+              className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              contato@mapaevangelico.com.br
+            </a>
+            <Link
+              href="/recomendacoes"
+              className="inline-flex items-center rounded-md border border-primary/30 px-5 py-2.5 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+            >
+              Enviar recomendação
+            </Link>
           </div>
-
-          {/* Target Audience */}
-          <Card className="mb-12 border-0 shadow-lg">
-            <CardContent className="p-8">
-              <div className="flex items-center mb-6">
-                <Users className="h-8 w-8 text-blue-600 mr-3" />
-                <h2 className="text-2xl font-bold text-foreground">Público-alvo</h2>
-              </div>
-              <p className="text-muted-foreground leading-relaxed">
-                Nosso portal é destinado tanto a cristãos quanto a não-cristãos que buscam informações confiáveis 
-                sobre o cristianismo evangélico no Brasil. Focamos especialmente em denominações protestantes ortodoxas, 
-                incluindo igrejas históricas e pentecostais clássicas, proporcionando uma visão ampla e respeitosa 
-                da diversidade evangélica brasileira.
-              </p>
-            </CardContent>
-          </Card>
-
-          {/* Contact */}
-          <Card className="border-0 shadow-lg bg-gradient-to-br from-blue-50 to-purple-50">
-            <CardContent className="p-8 text-center">
-              <Mail className="h-12 w-12 text-blue-600 mx-auto mb-6" />
-              <h2 className="text-2xl font-bold text-foreground mb-4">Entre em contato</h2>
-              <p className="text-muted-foreground mb-6">
-                Tem sugestões, gostaria de colaborar ou precisa de mais informações? 
-                Estamos aqui para ouvir você.
-              </p>
-              <a 
-                href="mailto:contato@mapaevangelico.com.br" 
-                className="inline-flex items-center px-6 py-3 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 transition-colors"
-              >
-                <Mail className="h-4 w-4 mr-2" />
-                contato@mapaevangelico.com.br
-              </a>
-            </CardContent>
-          </Card>
-        </div>
+        </section>
       </div>
-    </div>
+    </>
   );
 }

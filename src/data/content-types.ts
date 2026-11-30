@@ -21,10 +21,11 @@ export interface ContentCategory {
   name: string;
   slug: string;
   description: string;
-  icon?: string;
-  color?: string;
-  /** Classes Tailwind do gradiente do topo da página da categoria */
-  heroGradient?: string;
+  /** Tom de "couro" da capa dos livros desta categoria (paleta Narniana, escuro o
+   *  bastante para o texto creme #F4EFE1 por cima passar de 4.5:1). */
+  tone: string;
+  /** Texto do link "ver todos", com o gênero e número certos */
+  viewAllLabel: string;
 }
 
 export function getCategory(slug: string): ContentCategory | undefined {
@@ -50,63 +51,63 @@ export const CONTENT_CATEGORIES: ContentCategory[] = [
     name: "Denominações",
     slug: "denominacoes",
     description: "Principais denominações evangélicas do Brasil",
-    color: "bg-blue-500",
-    heroGradient: "from-blue-50 to-cyan-50",
+    tone: "#4b2e39", // vinho
+    viewAllLabel: "Ver todas as denominações",
   },
   {
     id: "projetos-sociais",
     name: "Projetos Sociais",
     slug: "projetos-sociais",
     description: "Iniciativas sociais e de impacto comunitário",
-    color: "bg-green-500",
-    heroGradient: "from-green-50 to-emerald-50",
+    tone: "#4a5a40", // oliva escura
+    viewAllLabel: "Ver todos os projetos",
   },
   {
     id: "confissoes-fe",
     name: "Confissões de Fé",
     slug: "confissoes-fe",
     description: "Documentos e declarações doutrinárias fundamentais",
-    color: "bg-purple-500",
-    heroGradient: "from-purple-50 to-violet-50",
+    tone: "#7a4e2d", // canela
+    viewAllLabel: "Ver todas as confissões",
   },
   {
     id: "organizacoes-paraeclesiasticas",
     name: "Organizações Paraeclesiásticas",
     slug: "organizacoes-paraeclesiasticas",
     description: "Organizações que apoiam e complementam o trabalho da igreja",
-    color: "bg-orange-500",
-    heroGradient: "from-orange-50 to-amber-50",
+    tone: "#3d4b59", // ardósia escura
+    viewAllLabel: "Ver todas as organizações",
   },
   {
     id: "revistas-academicas",
     name: "Revistas Acadêmicas",
     slug: "revistas-academicas",
     description: "Publicações acadêmicas e científicas",
-    color: "bg-red-500",
-    heroGradient: "from-red-50 to-pink-50",
+    tone: "#4c3b6e", // nebulosa
+    viewAllLabel: "Ver todas as revistas",
   },
   {
     id: "seminarios-faculdades",
     name: "Seminários e Faculdades",
     slug: "seminarios-faculdades",
     description: "Instituições de ensino teológico e superior",
-    color: "bg-indigo-500",
-    heroGradient: "from-indigo-50 to-blue-50",
+    tone: "#262b45", // espaço profundo
+    viewAllLabel: "Ver todos os seminários e faculdades",
   },
   {
     id: "livros",
     name: "Livros",
     slug: "livros",
     description: "Livros recomendados para crescimento espiritual e intelectual",
-    color: "bg-emerald-500",
-    heroGradient: "from-emerald-50 to-green-50",
+    tone: "#5c3b24", // couro
+    viewAllLabel: "Ver todos os livros",
   },
   {
     id: "podcasts",
     name: "Podcasts",
     slug: "podcasts",
     description: "Podcasts evangélicos para edificação e aprendizado",
-    color: "bg-pink-500",
-    heroGradient: "from-pink-50 to-rose-50",
+    tone: "#6e3a2c", // terracota
+    viewAllLabel: "Ver todos os podcasts",
   },
 ];
