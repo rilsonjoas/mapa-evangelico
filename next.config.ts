@@ -40,6 +40,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // NEXT_DIST_DIR permite um build de verificação em outra pasta (ex.: .next-verify)
+  // sem apagar os arquivos de um `pnpm dev` rodando ao mesmo tempo em .next.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
