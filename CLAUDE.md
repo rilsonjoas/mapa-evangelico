@@ -30,7 +30,7 @@ Source files use CRLF line endings.
 - **Fonts** (`next/font`, self-hosted): Cormorant Garamond for headings (`font-display`), EB Garamond for reading text (`font-serif`), Inter for UI (`font-sans`).
 - **Concept "A Biblioteca"**: categories are shelves, items are books. Each category has a leather `tone` in `CONTENT_CATEGORIES`; items without an image render as a book cover (`OrganizationImage`). Shared pieces: `PageHero`, `.ornament-divider`, `.signature-italic`, `.capitular`, `.frame-arch`, `.shelf`.
 - **Routing**: `src/app/[categoria]/page.tsx` and `src/app/[categoria]/[id]/page.tsx` are statically generated from `CONTENT_CATEGORIES` and `organizations` (`dynamicParams = false`, so unknown slugs 404). Static folders (`sobre`, `termos`, `busca`...) take precedence.
-- **Security**: headers/CSP in `next.config.ts` (full CSP is report-only for now). AdSense only loads with `NEXT_PUBLIC_ADSENSE_CLIENT_ID` set and after cookie consent (`src/components/consent/`).
+- **Security**: headers and an enforced CSP in `next.config.ts` (no third-party scripts besides the inactive AdSense; adding any external resource requires updating the CSP, and enabling AdSense requires a report-only pass first, see the comment there). AdSense only loads with `NEXT_PUBLIC_ADSENSE_CLIENT_ID` set and after cookie consent (`src/components/consent/`).
 - **Layout**: Header/Footer layout with flexible main content area
 
 ### Key Components

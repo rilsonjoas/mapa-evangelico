@@ -37,7 +37,6 @@ Portal que serve de hub para as organizações evangélicas do Brasil. O objetiv
 - Página de história do protestantismo/evangelicalismo no Brasil
 - Notícias/Blog (opcional)
 - Busca avançada (filtros por categoria, estado, ano)
-- CSP completa em modo de bloqueio (hoje está em report-only)
 - Cadastro e edição de entidades via painel (futuro)
 - Testes de responsividade e usabilidade
 - Otimização de performance (imagens, cache)
