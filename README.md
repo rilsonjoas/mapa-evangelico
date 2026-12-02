@@ -38,12 +38,16 @@ Portal que serve de hub para as organizações evangélicas do Brasil. O objetiv
 - Página de história do protestantismo no Brasil
 - Busca avançada com filtros (tipo, UF, tradição), quando o catálogo crescer
 
+## Estado do catálogo (01/12/2026)
+
+9 organizações: 2 publicadas (Igreja Presbiteriana do Brasil e Pella Bethânia) e 7 candidatas. Verificado com `pnpm catalogo:validar`. A ficha da Editora Ultimato está em reconferência e ainda não entrou. Mais detalhes em [`docs/ROADMAP.md`](docs/ROADMAP.md), decisões em [`docs/DECISOES.md`](docs/DECISOES.md).
+
 ## Pendências que dependem de decisão
 - **Anúncios:** AdSense e Amazon estão no código, inativos. Decidir se ficam ou saem (se ativar o AdSense, revisar antes a CSP em `next.config.ts`).
 - **Cluster "A Biblioteca":** decidir se o Mapa entra; o rodapé "Conheça também" já liga os projetos.
-- **Publicação:** push para o GitHub (o CI roda a cada push), hospedagem e domínio.
+- **Publicação:** hospedagem (VPS ou Vercel; os registros divergem, ver `docs/DECISOES.md`) e domínio.
 - **Confissões:** a IPB adota a Confissão de Fé de Westminster (fonte: Manual Presbiteriano 2019, Arts. 1º, 139 e 142, e resoluções do SC/IPB). Falta fonte para o ano exigido pelo esquema e a decisão de quando exibir a coleção.
-- **Candidatas sem CNPJ confirmado:** Aliança Cristã Evangélica Brasileira, CGADB, IEADAM, IBDR, SEPAL e Visão Mundial Brasil (detalhes em cada arquivo de `catalogo/organizacoes/`). Portas Abertas tem CNPJ, mas falta fonte própria declarando a fé evangélica.
+- **Candidatas:** Aliança Cristã Evangélica Brasileira, CGADB, IEADAM, IBDR, SEPAL, Visão Mundial Brasil e Portas Abertas (a pendência de cada uma está no respectivo arquivo de `catalogo/organizacoes/`). Portas Abertas tem CNPJ, mas falta fonte própria declarando a fé evangélica.
 
 ## Como rodar o projeto
 

@@ -43,6 +43,7 @@ Source files use CRLF line endings.
 - `src/data/content-types.ts` - Type definitions and category configuration
 - `catalogo/organizacoes/*.json` - the catalog (source of truth). One file per entity, file name = id. Schema in `src/lib/catalogo/schema.ts` (Zod): `candidata` (needs `pendencia`, not shown) or `publicada` (needs valid CNPJ, https site, `vinculo` with own-entity source, `fontes`, `verificadoEm`). Validate with `pnpm catalogo:validar`; tests in `src/lib/catalogo/catalogo.test.ts`.
 - `src/data/organizations.ts` - server-only bridge (`import "server-only"`, reads disk): maps published entries to `Organization`. Client components must receive data via props.
+- **Pending decision (30/11/2026; the Windows clone holding the implementation was deleted, so it must be redone):** CNPJ becomes optional for publishing (own-entity source declaring the evangelical link is what counts). Until the schema changes, `publicada` still requires a valid CNPJ. See `docs/DECISOES.md`.
 - Verify CNPJs against the Receita (BrasilAPI `https://brasilapi.com.br/api/cnpj/v1/<digits>`) and check that the razão social matches. A CNPJ printed on an entity site can belong to someone else (donation instructions).
 - `src/data/statistics.ts` - Statistical data for charts
 
